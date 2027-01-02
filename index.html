@@ -47,6 +47,13 @@ body{background:radial-gradient(1200px 700px at 40% 45%,#15206A 0%,var(--deep) 4
 .hex{stroke-width:1.5;stroke-linejoin:round;transition:filter .4s,opacity .4s}
 .hex.dim{opacity:.35}
 .logo{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.85)) drop-shadow(0 2px 6px rgba(0,0,0,.55))}
+/* team under the mouse: a copy of its land sits on top, brighter and a little bigger */
+.hov{pointer-events:none;opacity:0;transition:opacity .16s ease-out}
+.hov .hvEdge,.hov .hvGrow{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .16s ease-out}
+.hov .hvEdge{stroke:#070B24;stroke-width:8px}.hov .hvGrow{stroke-width:0}
+.hov .hvLogo{transition:transform .16s ease-out}
+.hov.on{opacity:1}.hov.on .hvEdge{stroke-width:32px}.hov.on .hvGrow{stroke-width:18px}.hov.on .hvLogo{transform:scale(1.16)}
+@media (prefers-reduced-motion:reduce){.hov,.hov *{transition:none!important}}
 .hex.flash{animation:flash .45s ease-in-out 4}
 @keyframes flash{50%{filter:brightness(2.2)}}
 .tag{font-family:var(--display);font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
@@ -769,7 +776,7 @@ function buildShapes(seed){
 const isFinal=()=>alive().length===2&&S.phase==="match";
 const shape=()=>(SHAPE&&SHAPE.seed===S.seed)?SHAPE:(SHAPE=buildShapes(S.seed));
 const defs=el("defs",{},svg);
-const gHex=el("g",{},svg), gFx=el("g",{},svg);
+const gHex=el("g",{},svg), gHov=el("g",{},svg), gFx=el("g",{},svg);
 // arrow: ring around the logo plus a long pointer, pointing up at rest
 const gArrow=el("g",{visibility:"hidden"},gFx);
 el("circle",{r:R*.62,fill:"none",stroke:"#F5C542","stroke-width":6,"stroke-dasharray":"14 9"},gArrow);
@@ -778,7 +785,30 @@ el("path",{d:`M0,${-R*1.75} L${R*.3},${-R*1.18} L${R*.11},${-R*1.18} L${R*.11},$
 const target=el("path",{fill:"none",stroke:"#FF4B5C","stroke-width":9,visibility:"hidden","stroke-linejoin":"round"},gFx);
 gFx.appendChild(gArrow); // the arrow always sits above the target outline and every border
 
+/* hover: only the hovered team is drawn again, on its own layer, so big maps stay fast. The mouse is still tested against the
+   lands underneath, so a grown land never steals its neighbour's hover. */
+let hovId=null, mouse=null;
+function setHover(id){
+  if(id===hovId) return; hovId=id;
+  for(const g of gHov.children) if(g.dataset.team!==id&&g.classList.contains("on")){ g.classList.remove("on"); setTimeout(()=>{if(!g.classList.contains("on"))g.remove()},200) }
+  if(!id) return;
+  let g=[...gHov.children].find(x=>x.dataset.team===id);
+  if(!g){
+    const SH=shape(), t=T[id], {x,y,s}=logoLayout()[id], c=shade(t.c1,.22);
+    const edge=SH.edgeList.filter(e=>(S.owner[e.i]===id)!==(e.j>=0&&S.owner[e.j]===id)).map(e=>e.d).join("");
+    g=el("g",{class:"hov","data-team":id},gHov);
+    el("path",{d:edge,class:"hvEdge"},g);
+    el("path",{d:hexesOf(id).map(i=>SH.cellD[i]).join(""),fill:c,stroke:c,"stroke-width":1.5},g);
+    el("path",{d:edge,class:"hvGrow",stroke:c},g);
+    const l=el("g",{class:"hvLogo"},el("g",{transform:`translate(${x},${y})`,class:"logo"},g));
+    el("g",{transform:`translate(${-s/2},${-s/2}) scale(${s/100})`},l).innerHTML=crestSVG(t).replace(/^<svg[^>]*>|<\/svg>$/g,"");
+    g.getBoundingClientRect(); // start from the normal size, so it grows smoothly
+  }
+  g.classList.add("on");
+}
+function hoverAt(target){ const h=!busy&&!live&&!drag&&target&&target.closest&&target.closest("[data-hex]"); setHover(h?S.owner[+h.dataset.hex]:null) }
 function renderMap(){
+  hovId=null; gHov.textContent="";
   svg.setAttribute("viewBox",(live?FULL:view).join(" "));
   gHex.textContent=""; defs.textContent="";
   const focus=new Set([S.att,S.def].filter(Boolean));
@@ -848,6 +878,7 @@ function clampView(v){
 }
 function fitOf(v){const W0=svg.clientWidth,H0=svg.clientHeight,k=Math.min(W0/v[2],H0/v[3]);return {k,ox:(W0-v[2]*k)/2-v[0]*k,oy:(H0-v[3]*k)/2-v[1]*k}}
 function showLive(v){
+  setHover(null);
   if(!live){ svg.style.transformOrigin="0 0"; svg.style.willChange="transform"; svg.setAttribute("viewBox",FULL.join(" ")); }
   live=v; const B=fitOf(FULL), F=fitOf(v), s=F.k/B.k;
   svg.style.transform=`translate(${(F.ox-s*B.ox).toFixed(2)}px,${(F.oy-s*B.oy).toFixed(2)}px) scale(${s.toFixed(5)})`;
@@ -856,6 +887,7 @@ function showLive(v){
 function commitLive(){
   clearTimeout(commitT); if(!live) return;
   view=live; live=null; svg.setAttribute("viewBox",view.join(" ")); svg.style.transform=""; svg.style.willChange=""; renderSide();
+  if(mouse) hoverAt(document.elementFromPoint(mouse.x,mouse.y)); // the land now under a mouse that has not moved
 }
 const toUser=(e,v)=>{const r=svg.parentNode.getBoundingClientRect(),F=fitOf(v);return {x:(e.clientX-r.left-F.ox)/F.k,y:(e.clientY-r.top-F.oy)/F.k}};
 svg.addEventListener("wheel",e=>{
@@ -869,12 +901,14 @@ svg.addEventListener("pointerdown",e=>{
   drag={x:e.clientX,y:e.clientY,v:(live||view).slice(),moved:false}; svg.setPointerCapture(e.pointerId); svg.classList.add("dragging");
 });
 svg.addEventListener("pointermove",e=>{
+  if(e.pointerType!=="touch"){ mouse={x:e.clientX,y:e.clientY}; if(!drag) hoverAt(e.target) } // fingers have no hover
   if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
   if(!drag.moved&&Math.hypot(dx,dy)<3) return; drag.moved=true;
   const k=fitOf(drag.v).k; showLive(clampView([drag.v[0]-dx/k,drag.v[1]-dy/k,drag.v[2],drag.v[3]]));
 });
 const endDrag=()=>{if(!drag) return; drag=null; svg.classList.remove("dragging"); if(live) commitT=setTimeout(commitLive,60)};
 svg.addEventListener("pointerup",e=>{ const d=drag; endDrag(); if(d&&!d.moved) tapMap(e) }); svg.addEventListener("pointercancel",endDrag);
+svg.addEventListener("pointerleave",()=>{mouse=null;setHover(null)});
 
 /* ---------- wheel ---------- */
 let wheelRot=0;
@@ -1173,6 +1207,7 @@ async function result(win,steal){
 
 /* ---------- side panel ---------- */
 function renderSide(){
+  if(busy) setHover(null);
   const ph=S.phase;
   const set=(id,ready)=>{const b=document.getElementById(id);b.disabled=busy||!ready;b.classList.toggle("ready",!busy&&ready)};
   set("bWheel",ph==="wheel");set("bArrow",ph==="arrow");
