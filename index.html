@@ -47,13 +47,7 @@ body{background:radial-gradient(1200px 700px at 40% 45%,#15206A 0%,var(--deep) 4
 .hex{stroke-width:1.5;stroke-linejoin:round;transition:filter .4s,opacity .4s}
 .hex.dim{opacity:.35}
 .logo{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.85)) drop-shadow(0 2px 6px rgba(0,0,0,.55))}
-/* team under the mouse: a copy of its land sits on top, brighter and a little bigger */
-.hov{pointer-events:none;opacity:0;transition:opacity .16s ease-out}
-.hov .hvEdge,.hov .hvGrow{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .16s ease-out}
-.hov .hvEdge{stroke:#070B24;stroke-width:8px}.hov .hvGrow{stroke-width:0}
-.hov .hvLogo{transition:transform .16s ease-out}
-.hov.on{opacity:1}.hov.on .hvEdge{stroke-width:32px}.hov.on .hvGrow{stroke-width:18px}.hov.on .hvLogo{transform:scale(1.16)}
-@media (prefers-reduced-motion:reduce){.hov,.hov *{transition:none!important}}
+.hov{pointer-events:none}.hov path{stroke-linecap:round;stroke-linejoin:round}
 .hex.flash{animation:flash .45s ease-in-out 4}
 @keyframes flash{50%{filter:brightness(2.2)}}
 .tag{font-family:var(--display);font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
@@ -786,29 +780,46 @@ const target=el("path",{fill:"none",stroke:"#FF4B5C","stroke-width":9,visibility
 gFx.appendChild(gArrow); // the arrow always sits above the target outline and every border
 
 /* hover: only the hovered team is drawn again, on its own layer, so big maps stay fast. The mouse is still tested against the
-   lands underneath, so a grown land never steals its neighbour's hover. */
-let hovId=null, mouse=null;
+   lands underneath, so a grown land never steals its neighbour's hover.
+   The copy starts out identical to the normal land (k=0) and its border moves outwards frame by frame to the big size (k=1), and back. */
+const HOV_MS=300, HOV_GROW=10, HOV_LOGO=.18, mixHex=(a,b,k)=>{const f=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),p=f(a),q=f(b);return `rgb(${p.map((v,i)=>Math.round(v+(q[i]-v)*k)).join()})`};
+const hovs=new Map(); let hovId=null, mouse=null, hovRaf=0;
+function drawHover(h,k){
+  const c=mixHex(h.c0,h.c1,k), o=-4+(HOV_GROW+4)*k; // o: how far the coloured land reaches past its true border; -4 is the normal look (half the border line)
+  h.land.setAttribute("fill",c); h.land.setAttribute("stroke",c); h.grow.setAttribute("stroke",c);
+  h.edge.setAttribute("stroke-width",2*(o+8)); h.inner.setAttribute("stroke-width",Math.max(0,-2*o)); h.grow.setAttribute("stroke-width",Math.max(0,2*o));
+  h.logo.setAttribute("transform",`scale(${1+HOV_LOGO*k})`); h.logo.setAttribute("opacity",h.a0+(1-h.a0)*k);
+}
+function makeHover(id){
+  const SH=shape(), t=T[id], {x,y,s}=logoLayout()[id], dim=(S.att||S.def)&&id!==S.att&&id!==S.def;
+  const d=SH.edgeList.filter(e=>(S.owner[e.i]===id)!==(e.j>=0&&S.owner[e.j]===id)).map(e=>e.d).join("");
+  const g=el("g",{class:"hov","data-team":id},gHov), line=a=>el("path",{d,fill:"none",...a},g);
+  const h={g,t:0,a0:dim?.35:1,c0:dim?mixToHex("#0B1344",t.c1,.35):t.c1,c1:shade(t.c1,.22)};
+  h.edge=line({stroke:"#070B24"}); h.land=el("path",{d:hexesOf(id).map(i=>SH.cellD[i]).join(""),"stroke-width":1.5},g);
+  h.inner=line({stroke:"#070B24"}); h.grow=line({});
+  h.logo=el("g",{},el("g",{transform:`translate(${x},${y})`,class:"logo"},g));
+  el("g",{transform:`translate(${-s/2},${-s/2}) scale(${s/100})`},h.logo).innerHTML=crestSVG(t).replace(/^<svg[^>]*>|<\/svg>$/g,"");
+  drawHover(h,0); return h;
+}
+const mixToHex=(a,b,k)=>"#"+mixHex(a,b,k).match(/\d+/g).map(v=>(+v).toString(16).padStart(2,"0")).join("");
+function stepHover(now){ // every land moves from wherever it is now, so leaving halfway shrinks back from halfway
+  const dt=Math.min(40,now-stepHover.last); stepHover.last=now; let more=false;
+  for(const [id,h] of hovs){
+    const to=id===hovId?1:0; if(h.t===to&&to) continue;
+    h.t=reduced?to:Math.max(0,Math.min(1,h.t+(to?dt:-dt)/HOV_MS));
+    if(!to&&h.t===0){ h.g.remove(); hovs.delete(id); continue }
+    drawHover(h,(1-Math.cos(Math.PI*h.t))/2); if(h.t!==to) more=true;
+  }
+  hovRaf=more?requestAnimationFrame(stepHover):0;
+}
 function setHover(id){
   if(id===hovId) return; hovId=id;
-  for(const g of gHov.children) if(g.dataset.team!==id&&g.classList.contains("on")){ g.classList.remove("on"); setTimeout(()=>{if(!g.classList.contains("on"))g.remove()},200) }
-  if(!id) return;
-  let g=[...gHov.children].find(x=>x.dataset.team===id);
-  if(!g){
-    const SH=shape(), t=T[id], {x,y,s}=logoLayout()[id], c=shade(t.c1,.22);
-    const edge=SH.edgeList.filter(e=>(S.owner[e.i]===id)!==(e.j>=0&&S.owner[e.j]===id)).map(e=>e.d).join("");
-    g=el("g",{class:"hov","data-team":id},gHov);
-    el("path",{d:edge,class:"hvEdge"},g);
-    el("path",{d:hexesOf(id).map(i=>SH.cellD[i]).join(""),fill:c,stroke:c,"stroke-width":1.5},g);
-    el("path",{d:edge,class:"hvGrow",stroke:c},g);
-    const l=el("g",{class:"hvLogo"},el("g",{transform:`translate(${x},${y})`,class:"logo"},g));
-    el("g",{transform:`translate(${-s/2},${-s/2}) scale(${s/100})`},l).innerHTML=crestSVG(t).replace(/^<svg[^>]*>|<\/svg>$/g,"");
-    g.getBoundingClientRect(); // start from the normal size, so it grows smoothly
-  }
-  g.classList.add("on");
+  if(id){ if(hovs.has(id)) gHov.appendChild(hovs.get(id).g); else hovs.set(id,makeHover(id)) }
+  if(!hovRaf){ stepHover.last=performance.now(); hovRaf=requestAnimationFrame(stepHover) }
 }
 function hoverAt(target){ const h=!busy&&!live&&!drag&&target&&target.closest&&target.closest("[data-hex]"); setHover(h?S.owner[+h.dataset.hex]:null) }
 function renderMap(){
-  hovId=null; gHov.textContent="";
+  hovId=null; hovs.clear(); gHov.textContent="";
   svg.setAttribute("viewBox",(live?FULL:view).join(" "));
   gHex.textContent=""; defs.textContent="";
   const focus=new Set([S.att,S.def].filter(Boolean));
