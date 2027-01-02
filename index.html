@@ -1030,8 +1030,8 @@ function strength(id,add){
 const poisson=l=>{let k=0,p=Math.exp(-l),c=p,u=Math.random();while(u>c&&k<12){k++;p*=l/k;c+=p}return k};
 function xgOf(A,B){ return 1.3*Math.exp(.035*(A.att-(.75*B.def+.25*B.gk))+.015*(A.mid-B.mid)) }
 function pickScorer(st){
-  const w={ST:5,LW:3.5,RW:3.5,CAM:2.5,CM:1.2,CDM:.6,LB:.5,RB:.5,CB:.45,GK:0};
-  const list=st.xi.map(x=>[x.p,(w[x.slot]||1)*Math.pow(x.p[5]/70,2)]), tot=list.reduce((a,x)=>a+x[1],0);
+  const w={ST:5,LW:3.5,RW:3.5,CAM:2.5,CM:1.2,CDM:.6,LB:.5,RB:.5,CB:.45}; // goalkeepers never score
+  const list=st.xi.filter(x=>x.slot!=="GK"&&x.p[1]!=="GK").map(x=>[x.p,w[x.slot]*Math.pow(x.p[5]/70,2)]), tot=list.reduce((a,x)=>a+x[1],0);
   let r=Math.random()*tot; for(const [p,v] of list){ if((r-=v)<=0) return p } return list[0][0];
 }
 function shootout(A,B){ // five each, then sudden death; better takers and keepers tilt it
