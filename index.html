@@ -799,8 +799,8 @@ function setHover(id){
 function setBox(v){ // show this part of the map: both drawings and the logos
   box=v; svg.setAttribute("viewBox",v.join(" ")); fx.setAttribute("viewBox",v.join(" "));
   const F=fitOf(v), LO=logoLayout();
-  for(const id in logoEl){ const {x,y,s}=LO[id], e=logoEl[id].style, w=s*F.k*LOGO_BIG;
-    e.left=x*F.k+F.ox+"px"; e.top=y*F.k+F.oy+"px"; e.width=e.height=w+"px"; e.setProperty("--u",w/100) }
+  for(const id in logoEl){ const {x,y,s}=LO[id], e=logoEl[id].style, w=2*Math.round(s*F.k*LOGO_BIG/2); // whole pixels, or the browser redraws the logo when it grows
+    e.left=Math.round(x*F.k+F.ox)+"px"; e.top=Math.round(y*F.k+F.oy)+"px"; e.width=e.height=w+"px"; e.setProperty("--u",w/100) }
 }
 new ResizeObserver(()=>{if(box) setBox(box)}).observe(svg);
 function hoverAt(target){ const h=!busy&&!live&&!drag&&target&&target.closest&&target.closest("[data-hex]"); setHover(h?S.owner[+h.dataset.hex]:null) }
