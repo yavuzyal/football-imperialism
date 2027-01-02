@@ -189,6 +189,34 @@ h2{font-family:var(--display);font-weight:700;font-size:18px;text-transform:uppe
 .teamHead .name{font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,52px);text-transform:uppercase;line-height:1}
 .tOvr{font-family:var(--display);font-weight:800;letter-spacing:.08em;color:var(--muted);font-size:20px;margin-top:6px}.tOvr b{color:var(--gold);font-size:28px}
 .btnRow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+/* the 2D match: squads' events left and right, the pitch in the middle */
+.pop.live{width:min(1760px,97vw);padding:14px 22px 16px;gap:10px;overflow:auto}
+.live .fixture{width:100%;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:22px}
+.live .fixture .side-t{flex-direction:row-reverse;justify-content:flex-start;gap:14px}.live .fixture .side-t:last-child{flex-direction:row}
+.live .fixture .crest{width:60px;height:60px}.live .fixture .nm{font-size:clamp(20px,2.3vw,36px);overflow:hidden;text-overflow:ellipsis}.live .fixture .role,.live .fixture .ovr{display:none}
+.live .mid{display:flex;flex-direction:column;align-items:center;min-width:150px}.live .fixture .score{font-size:54px;line-height:.95}.live .clock{min-height:0;font-size:22px;line-height:1.1}
+.bump{animation:bump .6s ease-out}@keyframes bump{30%{transform:scale(1.35);color:var(--gold)}}
+.mBody{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;width:100%;align-items:stretch}
+.mPitch{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:113/74;width:min(calc((100vh - 226px)*1.527),calc(97vw - 470px));width:min(calc((100dvh - 226px)*1.527),calc(97vw - 470px));container-type:inline-size;background:#1F6B3A;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.mPitch canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.feed{display:flex;flex-direction:column;gap:7px;min-width:0;height:0;min-height:100%;overflow-y:auto}
+.fe{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:rgba(10,16,50,.6);font-size:15px;line-height:1.15;color:var(--silver);animation:pop .3s}
+.fL .fe{flex-direction:row-reverse;text-align:right}
+.fe b{font-family:var(--display);font-size:17px;color:var(--muted);flex:none}.fe .fn{min-width:0;overflow-wrap:anywhere}.fe i{font-style:normal}.fe .sn{display:none}.fe small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.fe.goal{background:rgba(245,197,66,.16);box-shadow:0 0 0 1px rgba(245,197,66,.45) inset;color:#fff;font-weight:700}.fe.goal b{color:var(--gold)}.fe.red{background:rgba(255,53,70,.16)}
+.ei{width:17px;height:17px;flex:none;vertical-align:-3px}
+.cap{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);display:none;align-items:center;gap:1.6cqw;padding:1cqw 2.6cqw;border-radius:1.4cqw;background:rgba(7,11,36,.88);border-bottom:.5cqw solid var(--kit,#35D6FF);text-align:center;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45);pointer-events:none}
+.cap.on{display:flex;animation:capin .28s cubic-bezier(.2,1.4,.4,1)}@keyframes capin{from{transform:translateX(-50%) scale(.6);opacity:0}}
+.cap b{display:block;font-family:var(--display);font-weight:800;font-size:max(20px,4cqw);line-height:1;text-transform:uppercase;letter-spacing:.03em}.cap span{display:block;font-weight:700;font-size:max(12px,2cqw);color:var(--silver);margin-top:.25em}
+.cap.goal b{font-size:max(28px,6.6cqw);color:var(--gold)}.cap .crest{width:max(36px,8cqw);height:max(36px,8cqw)}.cap.red{border-color:#FF3546}.cap.red b{color:#FF5B69}.cap.pens{color:var(--ink);font-size:inherit;min-height:0;flex-direction:row}.cap.ht,.cap.ft,.cap.pens{bottom:auto;top:50%;transform:translate(-50%,-50%);border-color:var(--cyan);animation:none}
+.soBox{position:absolute;top:2.5%;left:2%;display:grid;gap:3px;padding:.8cqw 1.3cqw;border-radius:10px;background:rgba(7,11,36,.86);font-family:var(--display);font-weight:800;font-size:max(13px,1.9cqw)}
+.soBox div{display:flex;align-items:center;gap:.5em}.soBox .crest{width:1.5em;height:1.5em}.soBox .sh{min-width:2.4em}.soBox .dots{font-style:normal;letter-spacing:.1em;min-width:6em}.soBox .ok{color:#2ECC71}.soBox .miss{color:#FF4B5C}.soBox div>b{color:var(--gold);min-width:1em;text-align:right}
+.fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;background:rgba(7,11,36,.82);text-align:center;animation:fadein .4s;padding:0 4%}@keyframes fadein{from{opacity:0}}
+.fin .crest{width:19cqw;height:19cqw}.fin b{font-family:var(--display);font-weight:800;font-size:max(22px,5.4cqw);line-height:1;text-transform:uppercase}.fin>span{font-family:var(--display);font-weight:800;font-size:max(18px,4cqw);color:var(--gold);line-height:1}.fin small{font-size:max(12px,1.9cqw);font-weight:600}.fin small span{all:unset}
+.soBox~.fin{z-index:1}
+.liveBtns{display:flex;gap:12px;align-items:stretch;justify-content:center}.liveBtns button{white-space:nowrap}#mSpeed b{font-family:var(--display);font-size:18px}#mSpeed.on{border-color:var(--cyan);color:var(--cyan)}
+@media (max-width:900px) and (min-height:521px){.mPitch{grid-column:1/-1;order:-1;width:min(calc(97vw - 48px),calc((100vh - 330px)*1.527));margin:auto}.mBody{grid-template-columns:1fr 1fr}.feed{height:16vh;min-height:0}.live .fixture .crest{width:42px;height:42px}}
+@media (max-height:520px) and (orientation:landscape) and (max-width:760px){#simBox .fe{flex-wrap:wrap;gap:1px 4px}#simBox .fe .fn{flex-basis:100%}}
 @media (max-width:900px){.steal{grid-template-columns:1fr}.pitch{min-height:0}.sqBox .squad{max-height:36vh}}
 @media (max-width:1600px){.bar{gap:6px}.bar .sep{margin:0 2px}.bar .small{padding:6px 9px;font-size:12.5px}}
 @media (max-width:700px){.bar .sep{display:none}}
@@ -232,6 +260,14 @@ h2{font-family:var(--display);font-weight:700;font-size:18px;text-transform:uppe
   #mCtl{gap:6px!important}.hint{font-size:12px}
   .clock{font-size:15px;min-height:0}.events{font-size:12px;max-height:18vh;gap:2px 24px}.pens{font-size:12px;gap:1px}.pens .pl .dots{font-size:14px}
   .pop.wide,.pop.team{width:98vw}
+  #simBox.live{position:relative;--pw:min(calc((100vh - 72px)*1.527),calc(100vw - 246px));width:100%;height:100%;padding:6px 10px;gap:5px;border-radius:12px;overflow:hidden}
+  #simBox.live .fixture{gap:12px}#simBox.live .fixture .side-t{gap:8px}#simBox.live .fixture .crest{width:30px;height:30px}#simBox.live .fixture .nm{font-size:18px}
+  .live .mid{flex-direction:row;gap:12px;min-width:0;padding-left:46px}.live .fixture .score{font-size:30px}.live .clock{font-size:17px;min-width:34px}
+  .mBody{gap:8px;flex:1 1 0!important;min-height:0;align-items:center}.feed{align-self:stretch;gap:3px}
+  .mPitch{width:var(--pw);border-radius:8px}
+  .fe{padding:3px 6px;gap:5px;font-size:11.5px;border-radius:7px}.fe b{font-size:13px}.fe small{font-size:10px}.fe .full{display:none}.fe .sn{display:inline}.ei{width:12px;height:12px;vertical-align:-2px}
+  #simBox.live #mCtl{position:absolute;right:10px;bottom:8px;width:calc((100vw - 52px - var(--pw))/2);align-items:stretch!important}.fR{min-height:0;height:calc(100% - 84px)}
+  .liveBtns{display:grid;grid-template-columns:1fr auto;gap:5px}.liveBtns #mEnd{grid-column:1/-1;order:-1}#simBox.live #mCtl button{padding:6px 5px;font-size:12.5px;line-height:1.1;white-space:normal;min-width:0}#simBox.live #mGo{font-size:16px;padding:9px 5px}#mSpeed b{font-size:14px}
   .steal{gap:10px}.xiHead{margin-bottom:4px;font-size:13px}.xiHead b{font-size:15px}
   .pitch{min-height:0;gap:4px;padding:6px;justify-content:center}
   .prow{gap:4px}.pc{flex-basis:120px;grid-template-columns:24px 1fr;padding:2px 5px;border-radius:7px}
@@ -251,6 +287,7 @@ h2{font-family:var(--display);font-weight:700;font-size:18px;text-transform:uppe
   .rotate span{color:var(--muted);font-size:15px}
 }
 @keyframes tilt{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){.cap.on,.bump,.fe,.fin{animation:none}}
 @media (prefers-reduced-motion:reduce){.rotate svg{animation:none}.pop{animation:none}.hex.flash{animation:none}}
 </style>
 </head>
@@ -326,12 +363,12 @@ const FLAGS={
 };
 const LANGS=[["tr","TUR"],["en","ENG"],["de","GER"],["fr","FRA"],["it","ITA"],["es","ESP"]];
 const STR={
-  en:{natEur:"Europe",natAme:"Americas",natAfr:"Africa",natAsi:"Asia & Oceania",natLg:"National teams",natSub:"Create your own world map",pickNat:"Pick the national teams",championWorld:"World champion",stealNat:"Pick one player from {l}. He joins {t} for the rest of the game.",contact:"Contact",disclaimer:"Football Imperialism is a free fan-made game, made purely for fun. It is not affiliated with, endorsed or sponsored by FIFA, UEFA, EA Sports or any league or club. All club and league names and logos belong to their owners.",simEnd:"See result",customLg:"Custom league",customSub:"Create your own league",pickT:"Build your league",searchPh:"Search teams",selN:"{n} teams selected",allOn:"Select all",allOff:"Clear",clearAll:"Clear all",startLg:"Start",resume:"Continue saved game ({n} teams)",minTeams:"Pick at least 2 teams",back:"Back",championAll:"Champion",rotateT:"Turn your phone",rotateH:"Football Imperialism plays in landscape.",congrats:"Congratulations!",bestXI:"Best XI",squadT:"Squad",stealGo:"Pick a player",stealP:"Steal {p}",starts:"starts",simulate:"Simulate match",orPick:"or play it yourself and pick the winner",ovr:"OVR",ft:"Full time",pens:"Penalties",penWin:"{t} win {a}–{b} on penalties",cont:"Continue",stealT:"{t} steal a player",stealH:"Pick one player from {l}. He joins {t} for the rest of the game.",skip:"Skip",stolenFrom:"from {t}",noData:"Player data couldn't load, so only manual results work right now.",sa:"Serie A",l1:"Ligue 1",bl:"Bundesliga",lal:"LaLiga",tsl:"Süper Lig",epl:"Premier League",uel:"Europa League",soon:"Teams coming soon",menu:"Menu",chooseLeague:"Choose a league",ucl:"Champions League",teamsN:"{n} teams",shuffle:"Randomize",fsOn:"Full screen",fsOff:"Exit full screen",soundOn:"Sound on",soundOff:"Sound off",title:"Football Imperialism",wheel:"Spin the wheel",arrow:"Spin the arrow",cancel:"Cancel turn",undo:"Undo",newGame:"New game",confirmQ:"Reshuffle and clear all results?",confirmYes:"Start new game",confirmNo:"Keep playing",whoAttacks:"Who attacks?",spin:"Spin",close:"Close",attackerIs:"The attacker is",goMap:"Go to the map",defends:"Defends",attacks:"Attacks",hint:"Play it yourself, then pick the winner. The winner takes all of the loser's land.",won:"{t} won",championIta:"Champion of Italy",championFra:"Champion of France",championGer:"Champion of Germany",championEsp:"Champion of Spain",championTur:"Champion of Türkiye",championEng:"Champion of England",champion:"Champion of Europe",holds:"Holds all {m} blocks after {n} matches.",wheelAria:"Wheel of teams that still hold land",mapAria:"Hexagon map of Champions League teams",language:"Language"},
-  tr:{natEur:"Avrupa",natAme:"Amerika",natAfr:"Afrika",natAsi:"Asya ve Okyanusya",natLg:"Milli takımlar",natSub:"Kendi dünya haritanı oluştur",pickNat:"Milli takımları seç",championWorld:"Dünya Şampiyonu",stealNat:"{l} kadrosundan bir oyuncu seç. Oyunun geri kalanında {t} forması giyecek.",contact:"İletişim",disclaimer:"Football Imperialism, tamamen eğlence amacıyla yapılmış ücretsiz bir hayran oyunudur. FIFA, UEFA, EA Sports ya da herhangi bir lig veya kulüple bağlantısı yoktur ve onlar tarafından desteklenmez. Tüm kulüp ve lig adları ile logoları sahiplerine aittir.",simEnd:"Sonucu gör",customLg:"Özel lig",customSub:"Kendi ligini oluştur",pickT:"Ligini kur",searchPh:"Takım ara",selN:"{n} takım seçildi",allOn:"Tümünü seç",allOff:"Temizle",clearAll:"Hepsini temizle",startLg:"Başla",resume:"Kayıtlı oyuna devam et ({n} takım)",minTeams:"En az 2 takım seç",back:"Geri",championAll:"Şampiyon",rotateT:"Telefonunu yan çevir",rotateH:"Football Imperialism yatay ekranda oynanır.",congrats:"Tebrikler!",bestXI:"En iyi 11",squadT:"Kadro",stealGo:"Bir oyuncu seç",stealP:"{p} transfer et",starts:"ilk 11",simulate:"Maçı simüle et",orPick:"ya da kendin oyna ve kazananı seç",ovr:"GNL",ft:"Maç sonu",pens:"Penaltılar",penWin:"{t} penaltılarda {a}–{b} kazandı",cont:"Devam",stealT:"{t} bir oyuncu alıyor",stealH:"{l} kadrosundan bir oyuncu seç. Oyunun geri kalanında {t} forması giyecek.",skip:"Geç",stolenFrom:"{t} kadrosundan",noData:"Oyuncu verisi yüklenemedi, şimdilik sadece elle sonuç girilebilir.",sa:"Serie A",l1:"Ligue 1",bl:"Bundesliga",lal:"LaLiga",tsl:"Süper Lig",epl:"Premier Lig",uel:"Avrupa Ligi",soon:"Takımlar yakında",menu:"Menü",chooseLeague:"Bir lig seç",ucl:"Şampiyonlar Ligi",teamsN:"{n} takım",shuffle:"Karıştır",fsOn:"Tam ekran",fsOff:"Tam ekrandan çık",soundOn:"Ses açık",soundOff:"Ses kapalı",title:"Football Imperialism",wheel:"Çarkı çevir",arrow:"Oku çevir",cancel:"Turu iptal et",undo:"Geri al",newGame:"Yeni oyun",confirmQ:"Takımlar karıştırılsın ve tüm sonuçlar silinsin mi?",confirmYes:"Yeni oyuna başla",confirmNo:"Oynamaya devam et",whoAttacks:"Kim saldırıyor?",spin:"Çevir",close:"Kapat",attackerIs:"Saldıran takım",goMap:"Haritaya git",defends:"Savunuyor",attacks:"Saldırıyor",hint:"Maçı kendin oyna, sonra kazananı seç. Kazanan, kaybedenin tüm topraklarını alır.",won:"{t} kazandı",championIta:"İtalya Şampiyonu",championFra:"Fransa Şampiyonu",championGer:"Almanya Şampiyonu",championEsp:"İspanya Şampiyonu",championTur:"Türkiye Şampiyonu",championEng:"İngiltere Şampiyonu",champion:"Avrupa Şampiyonu",holds:"{n} maçın sonunda {m} bölgenin hepsine sahip.",wheelAria:"Toprağı olan takımların çarkı",mapAria:"Şampiyonlar Ligi takımlarının altıgen haritası",language:"Dil"},
-  de:{natEur:"Europa",natAme:"Amerika",natAfr:"Afrika",natAsi:"Asien & Ozeanien",natLg:"Nationalteams",natSub:"Erstelle deine eigene Weltkarte",pickNat:"Wähle die Nationalteams",championWorld:"Weltmeister",stealNat:"Wähle einen Spieler des Verlierers. Er spielt den Rest des Spiels für den Sieger.",contact:"Kontakt",disclaimer:"Football Imperialism ist ein kostenloses Fan-Spiel, nur zum Spaß gemacht. Es steht in keiner Verbindung zu FIFA, UEFA, EA Sports oder einer Liga bzw. einem Verein. Alle Vereins- und Liganamen sowie Logos gehören ihren Inhabern.",simEnd:"Ergebnis zeigen",customLg:"Eigene Liga",customSub:"Erstelle deine eigene Liga",pickT:"Stell deine Liga zusammen",searchPh:"Teams suchen",selN:"{n} Teams ausgewählt",allOn:"Alle wählen",allOff:"Abwählen",clearAll:"Alle abwählen",startLg:"Start",resume:"Gespeichertes Spiel fortsetzen ({n} Teams)",minTeams:"Wähle mindestens 2 Teams",back:"Zurück",championAll:"Meister",rotateT:"Dreh dein Handy",rotateH:"Football Imperialism wird im Querformat gespielt.",congrats:"Glückwunsch!",bestXI:"Beste Elf",squadT:"Kader",stealGo:"Spieler wählen",stealP:"{p} holen",starts:"Startelf",simulate:"Spiel simulieren",orPick:"oder selbst spielen und den Sieger wählen",ovr:"GES",ft:"Abpfiff",pens:"Elfmeterschießen",penWin:"{t} gewinnt {a}–{b} im Elfmeterschießen",cont:"Weiter",stealT:"{t} holt einen Spieler",stealH:"Wähle einen Spieler von {l}. Er spielt den Rest des Spiels für {t}.",skip:"Überspringen",stolenFrom:"von {t}",noData:"Spielerdaten konnten nicht geladen werden, daher geht gerade nur das manuelle Ergebnis.",sa:"Serie A",l1:"Ligue 1",bl:"Bundesliga",lal:"LaLiga",tsl:"Süper Lig",epl:"Premier League",uel:"Europa League",soon:"Teams folgen bald",menu:"Menü",chooseLeague:"Wähle eine Liga",ucl:"Champions League",teamsN:"{n} Teams",shuffle:"Neu mischen",fsOn:"Vollbild",fsOff:"Vollbild beenden",soundOn:"Ton an",soundOff:"Ton aus",title:"Football Imperialism",wheel:"Rad drehen",arrow:"Pfeil drehen",cancel:"Zug abbrechen",undo:"Rückgängig",newGame:"Neues Spiel",confirmQ:"Neu mischen und alle Ergebnisse löschen?",confirmYes:"Neues Spiel starten",confirmNo:"Weiterspielen",whoAttacks:"Wer greift an?",spin:"Drehen",close:"Schließen",attackerIs:"Der Angreifer ist",goMap:"Zur Karte",defends:"Verteidigt",attacks:"Greift an",hint:"Spiel es selbst und wähle dann den Sieger. Der Sieger übernimmt das gesamte Gebiet des Verlierers.",won:"{t} gewinnt",championIta:"Italienischer Meister",championFra:"Französischer Meister",championGer:"Deutscher Meister",championEsp:"Spanischer Meister",championTur:"Türkischer Meister",championEng:"Englischer Meister",champion:"Europas Champion",holds:"Besitzt nach {n} Spielen alle {m} Felder.",wheelAria:"Rad der Teams, die noch Gebiet haben",mapAria:"Sechseckkarte der Champions-League-Teams",language:"Sprache"},
-  fr:{natEur:"Europe",natAme:"Amériques",natAfr:"Afrique",natAsi:"Asie et Océanie",natLg:"Équipes nationales",natSub:"Crée ta propre carte du monde",pickNat:"Choisis les équipes nationales",championWorld:"Champion du monde",stealNat:"Choisis un joueur du perdant. Il rejoint le vainqueur pour le reste de la partie.",contact:"Contact",disclaimer:"Football Imperialism est un jeu de fan gratuit, créé pour le plaisir. Il n'est ni affilié, ni approuvé, ni sponsorisé par la FIFA, l'UEFA, EA Sports ou une ligue ou un club. Les noms et logos des clubs et ligues appartiennent à leurs propriétaires.",simEnd:"Voir le résultat",customLg:"Ligue perso",customSub:"Crée ta propre ligue",pickT:"Crée ta ligue",searchPh:"Chercher une équipe",selN:"{n} équipes choisies",allOn:"Tout choisir",allOff:"Retirer",clearAll:"Tout retirer",startLg:"Commencer",resume:"Reprendre la partie ({n} équipes)",minTeams:"Choisis au moins 2 équipes",back:"Retour",championAll:"Champion",rotateT:"Tourne ton téléphone",rotateH:"Football Imperialism se joue en mode paysage.",congrats:"Félicitations !",bestXI:"Meilleur XI",squadT:"Effectif",stealGo:"Choisis un joueur",stealP:"Recruter {p}",starts:"titulaire",simulate:"Simuler le match",orPick:"ou jouez-le vous-même et choisissez le vainqueur",ovr:"GÉN",ft:"Fin du match",pens:"Tirs au but",penWin:"{t} gagne {a}–{b} aux tirs au but",cont:"Continuer",stealT:"{t} recrute un joueur",stealH:"Choisis un joueur de {l}. Il rejoint {t} pour le reste de la partie.",skip:"Passer",stolenFrom:"de {t}",noData:"Les données joueurs n'ont pas pu être chargées : seul le résultat manuel fonctionne pour l'instant.",sa:"Serie A",l1:"Ligue 1",bl:"Bundesliga",lal:"LaLiga",tsl:"Süper Lig",epl:"Premier League",uel:"Ligue Europa",soon:"Équipes bientôt",menu:"Menu",chooseLeague:"Choisis une ligue",ucl:"Ligue des champions",teamsN:"{n} équipes",shuffle:"Mélanger",fsOn:"Plein écran",fsOff:"Quitter le plein écran",soundOn:"Son activé",soundOff:"Son coupé",title:"Football Imperialism",wheel:"Tourner la roue",arrow:"Tourner la flèche",cancel:"Annuler le tour",undo:"Revenir",newGame:"Nouvelle partie",confirmQ:"Mélanger et effacer tous les résultats ?",confirmYes:"Lancer une nouvelle partie",confirmNo:"Continuer",whoAttacks:"Qui attaque ?",spin:"Tourner",close:"Fermer",attackerIs:"L'attaquant est",goMap:"Aller à la carte",defends:"Défend",attacks:"Attaque",hint:"Jouez-le vous-même, puis choisissez le vainqueur. Le vainqueur prend tout le territoire du perdant.",won:"{t} gagne",championIta:"Champion d'Italie",championFra:"Champion de France",championGer:"Champion d'Allemagne",championEsp:"Champion d'Espagne",championTur:"Champion de Turquie",championEng:"Champion d'Angleterre",champion:"Champion d'Europe",holds:"Possède les {m} cases après {n} matchs.",wheelAria:"Roue des équipes qui ont encore un territoire",mapAria:"Carte hexagonale des équipes de Ligue des champions",language:"Langue"},
-  it:{natEur:"Europa",natAme:"Americhe",natAfr:"Africa",natAsi:"Asia e Oceania",natLg:"Nazionali",natSub:"Crea la tua mappa del mondo",pickNat:"Scegli le nazionali",championWorld:"Campione del mondo",stealNat:"Scegli un giocatore degli sconfitti. Giocherà per i vincitori per il resto della partita.",contact:"Contatto",disclaimer:"Football Imperialism è un gioco gratuito creato da un fan, solo per divertimento. Non è affiliato, approvato o sponsorizzato da FIFA, UEFA, EA Sports o da campionati o club. Nomi e loghi di club e campionati appartengono ai rispettivi proprietari.",simEnd:"Vedi il risultato",customLg:"Lega personalizzata",customSub:"Crea il tuo campionato",pickT:"Crea il tuo campionato",searchPh:"Cerca squadre",selN:"{n} squadre scelte",allOn:"Scegli tutte",allOff:"Togli",clearAll:"Togli tutte",startLg:"Inizia",resume:"Continua la partita salvata ({n} squadre)",minTeams:"Scegli almeno 2 squadre",back:"Indietro",championAll:"Campione",rotateT:"Ruota il telefono",rotateH:"Football Imperialism si gioca in orizzontale.",congrats:"Congratulazioni!",bestXI:"Migliore XI",squadT:"Rosa",stealGo:"Scegli un giocatore",stealP:"Prendi {p}",starts:"titolare",simulate:"Simula la partita",orPick:"oppure giocala tu e scegli il vincitore",ovr:"COMP",ft:"Fine partita",pens:"Rigori",penWin:"{t} vince {a}–{b} ai rigori",cont:"Continua",stealT:"{t} prende un giocatore",stealH:"Scegli un giocatore del {l}. Giocherà per {t} per il resto della partita.",skip:"Salta",stolenFrom:"dal {t}",noData:"Impossibile caricare i dati dei giocatori: per ora funziona solo il risultato manuale.",sa:"Serie A",l1:"Ligue 1",bl:"Bundesliga",lal:"LaLiga",tsl:"Süper Lig",epl:"Premier League",uel:"Europa League",soon:"Squadre in arrivo",menu:"Menu",chooseLeague:"Scegli un campionato",ucl:"Champions League",teamsN:"{n} squadre",shuffle:"Mescola",fsOn:"Schermo intero",fsOff:"Esci da schermo intero",soundOn:"Audio attivo",soundOff:"Audio disattivato",title:"Football Imperialism",wheel:"Gira la ruota",arrow:"Gira la freccia",cancel:"Annulla turno",undo:"Indietro",newGame:"Nuova partita",confirmQ:"Rimescolare e cancellare tutti i risultati?",confirmYes:"Inizia nuova partita",confirmNo:"Continua a giocare",whoAttacks:"Chi attacca?",spin:"Gira",close:"Chiudi",attackerIs:"L'attaccante è",goMap:"Vai alla mappa",defends:"Difende",attacks:"Attacca",hint:"Giocala tu, poi scegli il vincitore. Il vincitore prende tutto il territorio dello sconfitto.",won:"Vince {t}",championIta:"Campione d'Italia",championFra:"Campione di Francia",championGer:"Campione di Germania",championEsp:"Campione di Spagna",championTur:"Campione di Turchia",championEng:"Campione d'Inghilterra",champion:"Campione d'Europa",holds:"Possiede tutte le {m} caselle dopo {n} partite.",wheelAria:"Ruota delle squadre che hanno ancora territorio",mapAria:"Mappa esagonale delle squadre di Champions League",language:"Lingua"},
-  es:{natEur:"Europa",natAme:"América",natAfr:"África",natAsi:"Asia y Oceanía",natLg:"Selecciones",natSub:"Crea tu propio mapa del mundo",pickNat:"Elige las selecciones",championWorld:"Campeón del mundo",stealNat:"Elige un jugador del perdedor. Jugará con el ganador el resto de la partida.",contact:"Contacto",disclaimer:"Football Imperialism es un juego gratuito hecho por un aficionado, solo por diversión. No está afiliado, respaldado ni patrocinado por la FIFA, la UEFA, EA Sports ni ninguna liga o club. Los nombres y logos de clubes y ligas pertenecen a sus dueños.",simEnd:"Ver resultado",customLg:"Liga personalizada",customSub:"Crea tu propia liga",pickT:"Crea tu liga",searchPh:"Buscar equipos",selN:"{n} equipos elegidos",allOn:"Elegir todos",allOff:"Quitar",clearAll:"Quitar todos",startLg:"Empezar",resume:"Seguir partida guardada ({n} equipos)",minTeams:"Elige al menos 2 equipos",back:"Atrás",championAll:"Campeón",rotateT:"Gira tu móvil",rotateH:"Football Imperialism se juega en horizontal.",congrats:"¡Felicidades!",bestXI:"Mejor XI",squadT:"Plantilla",stealGo:"Elige un jugador",stealP:"Fichar a {p}",starts:"titular",simulate:"Simular partido",orPick:"o juégalo tú y elige al ganador",ovr:"MED",ft:"Final",pens:"Penaltis",penWin:"{t} gana {a}–{b} en los penaltis",cont:"Continuar",stealT:"{t} ficha a un jugador",stealH:"Elige un jugador de {l}. Jugará con {t} el resto de la partida.",skip:"Saltar",stolenFrom:"de {t}",noData:"No se pudieron cargar los datos de jugadores; por ahora solo funciona el resultado manual.",sa:"Serie A",l1:"Ligue 1",bl:"Bundesliga",lal:"LaLiga",tsl:"Süper Lig",epl:"Premier League",uel:"Liga Europa",soon:"Equipos próximamente",menu:"Menú",chooseLeague:"Elige una liga",ucl:"Liga de Campeones",teamsN:"{n} equipos",shuffle:"Mezclar",fsOn:"Pantalla completa",fsOff:"Salir de pantalla completa",soundOn:"Sonido activado",soundOff:"Sonido desactivado",title:"Football Imperialism",wheel:"Girar la ruleta",arrow:"Girar la flecha",cancel:"Cancelar turno",undo:"Deshacer",newGame:"Nueva partida",confirmQ:"¿Mezclar y borrar todos los resultados?",confirmYes:"Empezar nueva partida",confirmNo:"Seguir jugando",whoAttacks:"¿Quién ataca?",spin:"Girar",close:"Cerrar",attackerIs:"El atacante es",goMap:"Ir al mapa",defends:"Defiende",attacks:"Ataca",hint:"Juega el partido tú mismo y elige al ganador. El ganador se queda con todo el territorio del perdedor.",won:"Gana {t}",championIta:"Campeón de Italia",championFra:"Campeón de Francia",championGer:"Campeón de Alemania",championEsp:"Campeón de España",championTur:"Campeón de Turquía",championEng:"Campeón de Inglaterra",champion:"Campeón de Europa",holds:"Tiene las {m} casillas tras {n} partidos.",wheelAria:"Ruleta de los equipos que aún tienen territorio",mapAria:"Mapa hexagonal de los equipos de la Champions League",language:"Idioma"}
+  en:{speed:"Speed",ht:"Half time",penS:"pen.",c_goal:"Goal!",c_save:"Save!",c_miss:"Wide!",c_post:"Off the post!",c_pen:"Penalty!",c_red:"Red card!",l_save:"saved",l_miss:"wide",l_post:"post",l_red:"red card",natEur:"Europe",natAme:"Americas",natAfr:"Africa",natAsi:"Asia & Oceania",natLg:"National teams",natSub:"Create your own world map",pickNat:"Pick the national teams",championWorld:"World champion",stealNat:"Pick one player from {l}. He joins {t} for the rest of the game.",contact:"Contact",disclaimer:"Football Imperialism is a free fan-made game, made purely for fun. It is not affiliated with, endorsed or sponsored by FIFA, UEFA, EA Sports or any league or club. All club and league names and logos belong to their owners.",simEnd:"See result",customLg:"Custom league",customSub:"Create your own league",pickT:"Build your league",searchPh:"Search teams",selN:"{n} teams selected",allOn:"Select all",allOff:"Clear",clearAll:"Clear all",startLg:"Start",resume:"Continue saved game ({n} teams)",minTeams:"Pick at least 2 teams",back:"Back",championAll:"Champion",rotateT:"Turn your phone",rotateH:"Football Imperialism plays in landscape.",congrats:"Congratulations!",bestXI:"Best XI",squadT:"Squad",stealGo:"Pick a player",stealP:"Steal {p}",starts:"starts",simulate:"Simulate match",orPick:"or play it yourself and pick the winner",ovr:"OVR",ft:"Full time",pens:"Penalties",penWin:"{t} win {a}–{b} on penalties",cont:"Continue",stealT:"{t} steal a player",stealH:"Pick one player from {l}. He joins {t} for the rest of the game.",skip:"Skip",stolenFrom:"from {t}",noData:"Player data couldn't load, so only manual results work right now.",sa:"Serie A",l1:"Ligue 1",bl:"Bundesliga",lal:"LaLiga",tsl:"Süper Lig",epl:"Premier League",uel:"Europa League",soon:"Teams coming soon",menu:"Menu",chooseLeague:"Choose a league",ucl:"Champions League",teamsN:"{n} teams",shuffle:"Randomize",fsOn:"Full screen",fsOff:"Exit full screen",soundOn:"Sound on",soundOff:"Sound off",title:"Football Imperialism",wheel:"Spin the wheel",arrow:"Spin the arrow",cancel:"Cancel turn",undo:"Undo",newGame:"New game",confirmQ:"Reshuffle and clear all results?",confirmYes:"Start new game",confirmNo:"Keep playing",whoAttacks:"Who attacks?",spin:"Spin",close:"Close",attackerIs:"The attacker is",goMap:"Go to the map",defends:"Defends",attacks:"Attacks",hint:"Play it yourself, then pick the winner. The winner takes all of the loser's land.",won:"{t} won",championIta:"Champion of Italy",championFra:"Champion of France",championGer:"Champion of Germany",championEsp:"Champion of Spain",championTur:"Champion of Türkiye",championEng:"Champion of England",champion:"Champion of Europe",holds:"Holds all {m} blocks after {n} matches.",wheelAria:"Wheel of teams that still hold land",mapAria:"Hexagon map of Champions League teams",language:"Language"},
+  tr:{speed:"Hız",ht:"Devre arası",penS:"pen.",c_goal:"Gol!",c_save:"Kurtardı!",c_miss:"Auta gitti!",c_post:"Direkten döndü!",c_pen:"Penaltı!",c_red:"Kırmızı kart!",l_save:"kurtarıldı",l_miss:"dışarı",l_post:"direk",l_red:"kırmızı kart",natEur:"Avrupa",natAme:"Amerika",natAfr:"Afrika",natAsi:"Asya ve Okyanusya",natLg:"Milli takımlar",natSub:"Kendi dünya haritanı oluştur",pickNat:"Milli takımları seç",championWorld:"Dünya Şampiyonu",stealNat:"{l} kadrosundan bir oyuncu seç. Oyunun geri kalanında {t} forması giyecek.",contact:"İletişim",disclaimer:"Football Imperialism, tamamen eğlence amacıyla yapılmış ücretsiz bir hayran oyunudur. FIFA, UEFA, EA Sports ya da herhangi bir lig veya kulüple bağlantısı yoktur ve onlar tarafından desteklenmez. Tüm kulüp ve lig adları ile logoları sahiplerine aittir.",simEnd:"Sonucu gör",customLg:"Özel lig",customSub:"Kendi ligini oluştur",pickT:"Ligini kur",searchPh:"Takım ara",selN:"{n} takım seçildi",allOn:"Tümünü seç",allOff:"Temizle",clearAll:"Hepsini temizle",startLg:"Başla",resume:"Kayıtlı oyuna devam et ({n} takım)",minTeams:"En az 2 takım seç",back:"Geri",championAll:"Şampiyon",rotateT:"Telefonunu yan çevir",rotateH:"Football Imperialism yatay ekranda oynanır.",congrats:"Tebrikler!",bestXI:"En iyi 11",squadT:"Kadro",stealGo:"Bir oyuncu seç",stealP:"{p} transfer et",starts:"ilk 11",simulate:"Maçı simüle et",orPick:"ya da kendin oyna ve kazananı seç",ovr:"GNL",ft:"Maç sonu",pens:"Penaltılar",penWin:"{t} penaltılarda {a}–{b} kazandı",cont:"Devam",stealT:"{t} bir oyuncu alıyor",stealH:"{l} kadrosundan bir oyuncu seç. Oyunun geri kalanında {t} forması giyecek.",skip:"Geç",stolenFrom:"{t} kadrosundan",noData:"Oyuncu verisi yüklenemedi, şimdilik sadece elle sonuç girilebilir.",sa:"Serie A",l1:"Ligue 1",bl:"Bundesliga",lal:"LaLiga",tsl:"Süper Lig",epl:"Premier Lig",uel:"Avrupa Ligi",soon:"Takımlar yakında",menu:"Menü",chooseLeague:"Bir lig seç",ucl:"Şampiyonlar Ligi",teamsN:"{n} takım",shuffle:"Karıştır",fsOn:"Tam ekran",fsOff:"Tam ekrandan çık",soundOn:"Ses açık",soundOff:"Ses kapalı",title:"Football Imperialism",wheel:"Çarkı çevir",arrow:"Oku çevir",cancel:"Turu iptal et",undo:"Geri al",newGame:"Yeni oyun",confirmQ:"Takımlar karıştırılsın ve tüm sonuçlar silinsin mi?",confirmYes:"Yeni oyuna başla",confirmNo:"Oynamaya devam et",whoAttacks:"Kim saldırıyor?",spin:"Çevir",close:"Kapat",attackerIs:"Saldıran takım",goMap:"Haritaya git",defends:"Savunuyor",attacks:"Saldırıyor",hint:"Maçı kendin oyna, sonra kazananı seç. Kazanan, kaybedenin tüm topraklarını alır.",won:"{t} kazandı",championIta:"İtalya Şampiyonu",championFra:"Fransa Şampiyonu",championGer:"Almanya Şampiyonu",championEsp:"İspanya Şampiyonu",championTur:"Türkiye Şampiyonu",championEng:"İngiltere Şampiyonu",champion:"Avrupa Şampiyonu",holds:"{n} maçın sonunda {m} bölgenin hepsine sahip.",wheelAria:"Toprağı olan takımların çarkı",mapAria:"Şampiyonlar Ligi takımlarının altıgen haritası",language:"Dil"},
+  de:{speed:"Tempo",ht:"Halbzeit",penS:"Elfm.",c_goal:"Tor!",c_save:"Gehalten!",c_miss:"Vorbei!",c_post:"Pfosten!",c_pen:"Elfmeter!",c_red:"Rote Karte!",l_save:"gehalten",l_miss:"vorbei",l_post:"Pfosten",l_red:"Rote Karte",natEur:"Europa",natAme:"Amerika",natAfr:"Afrika",natAsi:"Asien & Ozeanien",natLg:"Nationalteams",natSub:"Erstelle deine eigene Weltkarte",pickNat:"Wähle die Nationalteams",championWorld:"Weltmeister",stealNat:"Wähle einen Spieler des Verlierers. Er spielt den Rest des Spiels für den Sieger.",contact:"Kontakt",disclaimer:"Football Imperialism ist ein kostenloses Fan-Spiel, nur zum Spaß gemacht. Es steht in keiner Verbindung zu FIFA, UEFA, EA Sports oder einer Liga bzw. einem Verein. Alle Vereins- und Liganamen sowie Logos gehören ihren Inhabern.",simEnd:"Ergebnis zeigen",customLg:"Eigene Liga",customSub:"Erstelle deine eigene Liga",pickT:"Stell deine Liga zusammen",searchPh:"Teams suchen",selN:"{n} Teams ausgewählt",allOn:"Alle wählen",allOff:"Abwählen",clearAll:"Alle abwählen",startLg:"Start",resume:"Gespeichertes Spiel fortsetzen ({n} Teams)",minTeams:"Wähle mindestens 2 Teams",back:"Zurück",championAll:"Meister",rotateT:"Dreh dein Handy",rotateH:"Football Imperialism wird im Querformat gespielt.",congrats:"Glückwunsch!",bestXI:"Beste Elf",squadT:"Kader",stealGo:"Spieler wählen",stealP:"{p} holen",starts:"Startelf",simulate:"Spiel simulieren",orPick:"oder selbst spielen und den Sieger wählen",ovr:"GES",ft:"Abpfiff",pens:"Elfmeterschießen",penWin:"{t} gewinnt {a}–{b} im Elfmeterschießen",cont:"Weiter",stealT:"{t} holt einen Spieler",stealH:"Wähle einen Spieler von {l}. Er spielt den Rest des Spiels für {t}.",skip:"Überspringen",stolenFrom:"von {t}",noData:"Spielerdaten konnten nicht geladen werden, daher geht gerade nur das manuelle Ergebnis.",sa:"Serie A",l1:"Ligue 1",bl:"Bundesliga",lal:"LaLiga",tsl:"Süper Lig",epl:"Premier League",uel:"Europa League",soon:"Teams folgen bald",menu:"Menü",chooseLeague:"Wähle eine Liga",ucl:"Champions League",teamsN:"{n} Teams",shuffle:"Neu mischen",fsOn:"Vollbild",fsOff:"Vollbild beenden",soundOn:"Ton an",soundOff:"Ton aus",title:"Football Imperialism",wheel:"Rad drehen",arrow:"Pfeil drehen",cancel:"Zug abbrechen",undo:"Rückgängig",newGame:"Neues Spiel",confirmQ:"Neu mischen und alle Ergebnisse löschen?",confirmYes:"Neues Spiel starten",confirmNo:"Weiterspielen",whoAttacks:"Wer greift an?",spin:"Drehen",close:"Schließen",attackerIs:"Der Angreifer ist",goMap:"Zur Karte",defends:"Verteidigt",attacks:"Greift an",hint:"Spiel es selbst und wähle dann den Sieger. Der Sieger übernimmt das gesamte Gebiet des Verlierers.",won:"{t} gewinnt",championIta:"Italienischer Meister",championFra:"Französischer Meister",championGer:"Deutscher Meister",championEsp:"Spanischer Meister",championTur:"Türkischer Meister",championEng:"Englischer Meister",champion:"Europas Champion",holds:"Besitzt nach {n} Spielen alle {m} Felder.",wheelAria:"Rad der Teams, die noch Gebiet haben",mapAria:"Sechseckkarte der Champions-League-Teams",language:"Sprache"},
+  fr:{speed:"Vitesse",ht:"Mi-temps",penS:"pen.",c_goal:"But !",c_save:"Arrêt !",c_miss:"À côté !",c_post:"Poteau !",c_pen:"Penalty !",c_red:"Carton rouge !",l_save:"arrêté",l_miss:"à côté",l_post:"poteau",l_red:"carton rouge",natEur:"Europe",natAme:"Amériques",natAfr:"Afrique",natAsi:"Asie et Océanie",natLg:"Équipes nationales",natSub:"Crée ta propre carte du monde",pickNat:"Choisis les équipes nationales",championWorld:"Champion du monde",stealNat:"Choisis un joueur du perdant. Il rejoint le vainqueur pour le reste de la partie.",contact:"Contact",disclaimer:"Football Imperialism est un jeu de fan gratuit, créé pour le plaisir. Il n'est ni affilié, ni approuvé, ni sponsorisé par la FIFA, l'UEFA, EA Sports ou une ligue ou un club. Les noms et logos des clubs et ligues appartiennent à leurs propriétaires.",simEnd:"Voir le résultat",customLg:"Ligue perso",customSub:"Crée ta propre ligue",pickT:"Crée ta ligue",searchPh:"Chercher une équipe",selN:"{n} équipes choisies",allOn:"Tout choisir",allOff:"Retirer",clearAll:"Tout retirer",startLg:"Commencer",resume:"Reprendre la partie ({n} équipes)",minTeams:"Choisis au moins 2 équipes",back:"Retour",championAll:"Champion",rotateT:"Tourne ton téléphone",rotateH:"Football Imperialism se joue en mode paysage.",congrats:"Félicitations !",bestXI:"Meilleur XI",squadT:"Effectif",stealGo:"Choisis un joueur",stealP:"Recruter {p}",starts:"titulaire",simulate:"Simuler le match",orPick:"ou jouez-le vous-même et choisissez le vainqueur",ovr:"GÉN",ft:"Fin du match",pens:"Tirs au but",penWin:"{t} gagne {a}–{b} aux tirs au but",cont:"Continuer",stealT:"{t} recrute un joueur",stealH:"Choisis un joueur de {l}. Il rejoint {t} pour le reste de la partie.",skip:"Passer",stolenFrom:"de {t}",noData:"Les données joueurs n'ont pas pu être chargées : seul le résultat manuel fonctionne pour l'instant.",sa:"Serie A",l1:"Ligue 1",bl:"Bundesliga",lal:"LaLiga",tsl:"Süper Lig",epl:"Premier League",uel:"Ligue Europa",soon:"Équipes bientôt",menu:"Menu",chooseLeague:"Choisis une ligue",ucl:"Ligue des champions",teamsN:"{n} équipes",shuffle:"Mélanger",fsOn:"Plein écran",fsOff:"Quitter le plein écran",soundOn:"Son activé",soundOff:"Son coupé",title:"Football Imperialism",wheel:"Tourner la roue",arrow:"Tourner la flèche",cancel:"Annuler le tour",undo:"Revenir",newGame:"Nouvelle partie",confirmQ:"Mélanger et effacer tous les résultats ?",confirmYes:"Lancer une nouvelle partie",confirmNo:"Continuer",whoAttacks:"Qui attaque ?",spin:"Tourner",close:"Fermer",attackerIs:"L'attaquant est",goMap:"Aller à la carte",defends:"Défend",attacks:"Attaque",hint:"Jouez-le vous-même, puis choisissez le vainqueur. Le vainqueur prend tout le territoire du perdant.",won:"{t} gagne",championIta:"Champion d'Italie",championFra:"Champion de France",championGer:"Champion d'Allemagne",championEsp:"Champion d'Espagne",championTur:"Champion de Turquie",championEng:"Champion d'Angleterre",champion:"Champion d'Europe",holds:"Possède les {m} cases après {n} matchs.",wheelAria:"Roue des équipes qui ont encore un territoire",mapAria:"Carte hexagonale des équipes de Ligue des champions",language:"Langue"},
+  it:{speed:"Velocità",ht:"Intervallo",penS:"rig.",c_goal:"Gol!",c_save:"Parata!",c_miss:"Fuori!",c_post:"Palo!",c_pen:"Rigore!",c_red:"Cartellino rosso!",l_save:"parato",l_miss:"fuori",l_post:"palo",l_red:"cartellino rosso",natEur:"Europa",natAme:"Americhe",natAfr:"Africa",natAsi:"Asia e Oceania",natLg:"Nazionali",natSub:"Crea la tua mappa del mondo",pickNat:"Scegli le nazionali",championWorld:"Campione del mondo",stealNat:"Scegli un giocatore degli sconfitti. Giocherà per i vincitori per il resto della partita.",contact:"Contatto",disclaimer:"Football Imperialism è un gioco gratuito creato da un fan, solo per divertimento. Non è affiliato, approvato o sponsorizzato da FIFA, UEFA, EA Sports o da campionati o club. Nomi e loghi di club e campionati appartengono ai rispettivi proprietari.",simEnd:"Vedi il risultato",customLg:"Lega personalizzata",customSub:"Crea il tuo campionato",pickT:"Crea il tuo campionato",searchPh:"Cerca squadre",selN:"{n} squadre scelte",allOn:"Scegli tutte",allOff:"Togli",clearAll:"Togli tutte",startLg:"Inizia",resume:"Continua la partita salvata ({n} squadre)",minTeams:"Scegli almeno 2 squadre",back:"Indietro",championAll:"Campione",rotateT:"Ruota il telefono",rotateH:"Football Imperialism si gioca in orizzontale.",congrats:"Congratulazioni!",bestXI:"Migliore XI",squadT:"Rosa",stealGo:"Scegli un giocatore",stealP:"Prendi {p}",starts:"titolare",simulate:"Simula la partita",orPick:"oppure giocala tu e scegli il vincitore",ovr:"COMP",ft:"Fine partita",pens:"Rigori",penWin:"{t} vince {a}–{b} ai rigori",cont:"Continua",stealT:"{t} prende un giocatore",stealH:"Scegli un giocatore del {l}. Giocherà per {t} per il resto della partita.",skip:"Salta",stolenFrom:"dal {t}",noData:"Impossibile caricare i dati dei giocatori: per ora funziona solo il risultato manuale.",sa:"Serie A",l1:"Ligue 1",bl:"Bundesliga",lal:"LaLiga",tsl:"Süper Lig",epl:"Premier League",uel:"Europa League",soon:"Squadre in arrivo",menu:"Menu",chooseLeague:"Scegli un campionato",ucl:"Champions League",teamsN:"{n} squadre",shuffle:"Mescola",fsOn:"Schermo intero",fsOff:"Esci da schermo intero",soundOn:"Audio attivo",soundOff:"Audio disattivato",title:"Football Imperialism",wheel:"Gira la ruota",arrow:"Gira la freccia",cancel:"Annulla turno",undo:"Indietro",newGame:"Nuova partita",confirmQ:"Rimescolare e cancellare tutti i risultati?",confirmYes:"Inizia nuova partita",confirmNo:"Continua a giocare",whoAttacks:"Chi attacca?",spin:"Gira",close:"Chiudi",attackerIs:"L'attaccante è",goMap:"Vai alla mappa",defends:"Difende",attacks:"Attacca",hint:"Giocala tu, poi scegli il vincitore. Il vincitore prende tutto il territorio dello sconfitto.",won:"Vince {t}",championIta:"Campione d'Italia",championFra:"Campione di Francia",championGer:"Campione di Germania",championEsp:"Campione di Spagna",championTur:"Campione di Turchia",championEng:"Campione d'Inghilterra",champion:"Campione d'Europa",holds:"Possiede tutte le {m} caselle dopo {n} partite.",wheelAria:"Ruota delle squadre che hanno ancora territorio",mapAria:"Mappa esagonale delle squadre di Champions League",language:"Lingua"},
+  es:{speed:"Velocidad",ht:"Descanso",penS:"pen.",c_goal:"¡Gol!",c_save:"¡Parada!",c_miss:"¡Fuera!",c_post:"¡Al palo!",c_pen:"¡Penalti!",c_red:"¡Tarjeta roja!",l_save:"parado",l_miss:"fuera",l_post:"palo",l_red:"tarjeta roja",natEur:"Europa",natAme:"América",natAfr:"África",natAsi:"Asia y Oceanía",natLg:"Selecciones",natSub:"Crea tu propio mapa del mundo",pickNat:"Elige las selecciones",championWorld:"Campeón del mundo",stealNat:"Elige un jugador del perdedor. Jugará con el ganador el resto de la partida.",contact:"Contacto",disclaimer:"Football Imperialism es un juego gratuito hecho por un aficionado, solo por diversión. No está afiliado, respaldado ni patrocinado por la FIFA, la UEFA, EA Sports ni ninguna liga o club. Los nombres y logos de clubes y ligas pertenecen a sus dueños.",simEnd:"Ver resultado",customLg:"Liga personalizada",customSub:"Crea tu propia liga",pickT:"Crea tu liga",searchPh:"Buscar equipos",selN:"{n} equipos elegidos",allOn:"Elegir todos",allOff:"Quitar",clearAll:"Quitar todos",startLg:"Empezar",resume:"Seguir partida guardada ({n} equipos)",minTeams:"Elige al menos 2 equipos",back:"Atrás",championAll:"Campeón",rotateT:"Gira tu móvil",rotateH:"Football Imperialism se juega en horizontal.",congrats:"¡Felicidades!",bestXI:"Mejor XI",squadT:"Plantilla",stealGo:"Elige un jugador",stealP:"Fichar a {p}",starts:"titular",simulate:"Simular partido",orPick:"o juégalo tú y elige al ganador",ovr:"MED",ft:"Final",pens:"Penaltis",penWin:"{t} gana {a}–{b} en los penaltis",cont:"Continuar",stealT:"{t} ficha a un jugador",stealH:"Elige un jugador de {l}. Jugará con {t} el resto de la partida.",skip:"Saltar",stolenFrom:"de {t}",noData:"No se pudieron cargar los datos de jugadores; por ahora solo funciona el resultado manual.",sa:"Serie A",l1:"Ligue 1",bl:"Bundesliga",lal:"LaLiga",tsl:"Süper Lig",epl:"Premier League",uel:"Liga Europa",soon:"Equipos próximamente",menu:"Menú",chooseLeague:"Elige una liga",ucl:"Liga de Campeones",teamsN:"{n} equipos",shuffle:"Mezclar",fsOn:"Pantalla completa",fsOff:"Salir de pantalla completa",soundOn:"Sonido activado",soundOff:"Sonido desactivado",title:"Football Imperialism",wheel:"Girar la ruleta",arrow:"Girar la flecha",cancel:"Cancelar turno",undo:"Deshacer",newGame:"Nueva partida",confirmQ:"¿Mezclar y borrar todos los resultados?",confirmYes:"Empezar nueva partida",confirmNo:"Seguir jugando",whoAttacks:"¿Quién ataca?",spin:"Girar",close:"Cerrar",attackerIs:"El atacante es",goMap:"Ir al mapa",defends:"Defiende",attacks:"Ataca",hint:"Juega el partido tú mismo y elige al ganador. El ganador se queda con todo el territorio del perdedor.",won:"Gana {t}",championIta:"Campeón de Italia",championFra:"Campeón de Francia",championGer:"Campeón de Alemania",championEsp:"Campeón de España",championTur:"Campeón de Turquía",championEng:"Campeón de Inglaterra",champion:"Campeón de Europa",holds:"Tiene las {m} casillas tras {n} partidos.",wheelAria:"Ruleta de los equipos que aún tienen territorio",mapAria:"Mapa hexagonal de los equipos de la Champions League",language:"Idioma"}
 };
 const LKEY="football-imperialism-lang";
 let lang="en"; // a language picked in the game wins; otherwise the first device language the game has, else English
@@ -1079,23 +1116,285 @@ function pickScorer(st){
   const list=st.xi.filter(x=>x.slot!=="GK").map(x=>[x.p,w[x.slot]*Math.pow(x.p[5]/70,2)]), tot=list.reduce((a,x)=>a+x[1],0);
   let r=Math.random()*tot; for(const [p,v] of list){ if((r-=v)<=0) return p } return list[0][0];
 }
-function shootout(A,B){ // five each, then sudden death; better takers and keepers tilt it
-  const takers=st=>st.xi.filter(x=>x.slot!=="GK").map(x=>x.p).sort((a,b)=>b[10]-a[10]);
-  const ta=takers(A),tb=takers(B), pr=(p,g)=>Math.max(.5,Math.min(.93,.76+(p[10]-65)/220-(g-75)/260));
-  let a=0,b=0,seq=[];
-  for(let r=0;r<30;r++){ const x=Math.random()<pr(ta[r%10],B.gk), y=Math.random()<pr(tb[r%10],A.gk);
-    a+=x;b+=y;seq.push([x,y]);
-    if(r<5){ const left=4-r; if(a>b+left||b>a+left) break } else if(a!==b) break; }
-  return {a,b,seq};
+const penProb=(p,g)=>Math.max(.5,Math.min(.93,.76+(p[10]-65)/220-(g-75)/260));
+const penMiss=()=>{const u=Math.random();return u<.68?"save":u<.9?"miss":"post"}; // how a penalty that isn't scored goes wrong
+const penTakers=xi=>xi.filter(x=>x.slot!=="GK").map(x=>x.p).sort((a,b)=>b[10]-a[10]); // best penalty takers first, never a goalkeeper
+function shootout(A,B,ta,tb){ // five each, then sudden death, over as soon as it is decided; better takers and keepers tilt it
+  const tk=[ta,tb], gk=[B.gk,A.gk], sc=[0,0], n=[0,0], seq=[], first=Math.random()<.5?0:1;
+  for(let k=0;k<60;k++){ const s=k%2?1-first:first, p=tk[s][n[s]%tk[s].length], ok=Math.random()<penProb(p,gk[s]);
+    n[s]++; sc[s]+=ok; seq.push({side:s,p,type:ok?"goal":penMiss()});
+    if(n[0]<=5&&n[1]<=5){ if(sc[0]>sc[1]+5-n[1]||sc[1]>sc[0]+5-n[0]) break } else if(n[0]===n[1]&&sc[0]!==sc[1]) break; }
+  return {a:sc[0],b:sc[1],seq};
 }
-function simulate(hid,aid){ // hid shows on the left, aid on the right
-  const H=strength(hid),A=strength(aid); const gh=poisson(xgOf(H,A)), ga=poisson(xgOf(A,H));
-  const ev=[]; const mins=n=>Array.from({length:n},()=>1+Math.floor(Math.random()*90));
-  mins(gh).forEach(m=>ev.push({m,side:0,p:pickScorer(H)})); mins(ga).forEach(m=>ev.push({m,side:1,p:pickScorer(A)}));
+const RED_RATE=.0007, RED_OWN=.62, RED_OPP=1.3; // about one match in eight has a red card; the ten men then score less and concede more
+function pickSentOff(xi){ // defenders and holding midfielders most often, never the goalkeeper
+  const w={CB:4,CDM:3.5,LB:2.5,RB:2.5,CM:2,LM:1,RM:1,CAM:.8,LW:.6,RW:.6,ST:.8}, list=xi.filter(x=>x.slot!=="GK"), tot=list.reduce((a,x)=>a+w[x.slot],0);
+  let r=Math.random()*tot; for(const x of list) if((r-=w[x.slot])<=0) return x; return list[0];
+}
+function simulate(hid,aid){ // hid shows on the left, aid on the right. The whole match is decided here; the pitch only plays it back
+  const st=[strength(hid),strength(aid)], on=st.map(x=>x.xi.slice()), xg=[xgOf(st[0],st[1]),xgOf(st[1],st[0])], f=[1,1], red=[0,0], sc=[0,0], ev=[], ch=[];
+  for(let m=1;m<=90;m++){ const o=Math.random()<.5?[0,1]:[1,0];
+    for(const s of o){ const g=xg[s]*f[s]/90, t=penTakers(on[s])[0], q=penProb(t,st[1-s].gk), u=Math.random(); // one goal in ten is a penalty
+      const a=g*.9, b=a+g*.1/q, c=b+.05*Math.pow(xg[s]*f[s]/1.4,.7), d=c+(m>10&&!red[s]?RED_RATE:0);
+      if(u<a){ ev.push({m,side:s,type:"goal",p:pickScorer({xi:on[s]})}); sc[s]++ }
+      else if(u<b){ const ok=Math.random()<q; ev.push({m,side:s,type:ok?"goal":penMiss(),pen:true,p:t}); sc[s]+=ok }
+      else if(u<c){ const v=Math.random(); ch.push({m,side:s,type:v<.5?"save":v<.88?"miss":"post",p:pickScorer({xi:on[s]})}) }
+      else if(u<d){ const x=pickSentOff(on[s]); ev.push({m,side:s,type:"red",p:x.p}); on[s]=on[s].filter(y=>y!==x); red[s]=1; f[s]*=RED_OWN; f[1-s]*=RED_OPP }
+      else continue; break; } } // at most one moment a minute
+  const room=Math.max(2,6+Math.floor(Math.random()*3)-ev.length); // enough chances for 6 to 8 moments, so a match lasts about a minute
+  for(const e of shuffle(ch).slice(0,room)) ev.push(e);
   ev.sort((x,y)=>x.m-y.m);
-  const so=gh===ga?shootout(H,A):null;
-  const win=so?(so.a>so.b?hid:aid):(gh>ga?hid:aid);
-  return {gh,ga,ev,so,win};
+  const so=sc[0]===sc[1]?shootout(st[0],st[1],penTakers(on[0]),penTakers(on[1])):null;
+  const win=(so?so.a>so.b:sc[0]>sc[1])?hid:aid;
+  return {gh:sc[0],ga:sc[1],ev,so,win,st};
+}
+// home shirts for the 2D match, "main trim": R red, W white, B blue, N navy, K black, Y yellow, S sky, G green, O orange, M claret, P purple, D gold, V violet-pink. The land colours on the map are tuned apart from each other, so they don't fit as shirts
+const KIT_C={R:"#E3182D",W:"#FFFFFF",B:"#1450C8",N:"#14235C",K:"#16161A",Y:"#FFDB1F",S:"#7CC4F2",G:"#0FBF63",O:"#FF7A12",M:"#7A1735",P:"#5B2A91",D:"#E0AE2C",V:"#F58AB5",E:"#0B5A34"};
+const KITS={}; let kitNow; for(const x of ("YK:aek borussia-dortmund sturm-graz RW:arsenal bayern-munchen olympiacos benfica liverpool psv nottingham-forest sunderland brentford samsunspor koln freiburg mainz-05 union-berlin slavia monza hapoel-beer-sheva az-alkmaar brest monaco feyenoord "+
+  "MS:aston-villa BR:barcelona crystal-palace levante OW:shakhtar netherlands ivory-coast YB:union-saint-gilloise villarreal YG:jagiellonia YN:fenerbahce bodo-glimt BK:inter atalanta club-brugge BW:como chelsea everton brighton ipswich lech-poznan levski deportivo-la-coruna getafe schalke-04 hoffenheim kasimpasa porto slovan erzurumspor real-sociedad alaves malaga strasbourg dinamo-zagreb espanyol "+
+  "RY:galatasaray lens goztepe spain RN:lille SW:manchester-city napoli marseille coventry-city celta lazio RK:manchester-united bournemouth milan bayer-leverkusen genclerbirligi rennes nice NR:psg cagliari genoa bologna WG:real-betis elche WP:real-madrid MD:roma NS:viking sabah GW:sporting celtic ferencvaros omonoia racing werder-bremen konyaspor rizespor sassuolo kocaelispor "+
+  "WR:rb-leipzig vfb-stuttgart salzburg sevilla rayo-vallecano corum PW:anderlecht toulouse fiorentina eyupspor RB:ararat-armenia viktoria-plzen SB:celje KW:lask besiktas ofi sv-elversberg angers udinese KR:nec-nijmegen WK:juventus fulham newcastle valencia borussia-monchengladbach eintracht-frankfurt YM:lillestrom WB:lyon auxerre tottenham MW:sparta-praha torino KS:torreense OK:hull-city WY:leeds-united RB:atletico-madrid RW:athletic-club WG:augsburg BW:hamburger-sv paderborn troyes SN:le-havre RY:le-mans OK:lorient NW:paris-fc RK:gaziantep OG:alanyaspor venezia OB:basaksehir GR:amed MS:trabzonspor RK:osasuna YB:frosinone parma YR:lecce "+
+  "BR:france WR:england poland WK:germany YG:brazil SW:argentina RG:portugal morocco BW:italy greece finland iceland RK:belgium RW:croatia denmark switzerland turkey austria czechia chile canada RN:norway SB:uruguay YB:sweden colombia ukraine ecuador WN:united-states GR:mexico cameroon algeria BW:japan NW:scotland RW:paraguay RY:wales WK:ghana RG:hungary RK:egypt SR:dr-congo RK:south-korea GO:ireland YR:romania YE:australia GW:saudi-arabia nigeria northern-ireland MY:venezuela WR:peru KW:new-zealand RW:indonesia BO:india WG:senegal RB:serbia").split(/\s+/)){
+  const m=/^([A-Z])([A-Z]):(.+)$/.exec(x); if(m) kitNow=m; const id=m?m[3]:x; KITS[id]=[KIT_C[kitNow[1]],KIT_C[kitNow[2]]]; }
+/* ---------- the match on a 2D pitch: the clock runs, and every important moment of simulate() is played out ---------- */
+const PITCH_L=105, PITCH_W=68, VIEW_W=113, VIEW_H=74, SKIP={};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), mix=(a,b,t)=>a+(b-a)*t, rand=(a,b)=>a+Math.random()*(b-a), oneOf=a=>a[Math.floor(Math.random()*a.length)];
+function colDist(a,b){ // rough perceived distance between two colours
+  const [p,q]=[a,b].map(h=>{const n=parseInt(h.slice(1),16);return [n>>16,(n>>8)&255,n&255]}), r=(p[0]+q[0])/2, d=p.map((v,i)=>v-q[i]);
+  return Math.sqrt((2+r/256)*d[0]*d[0]+4*d[1]*d[1]+(2+(255-r)/256)*d[2]*d[2]);
+}
+function kitsFor(d,a){ // shirts in the teams' colours; the attackers change when the two would look alike
+  const grass="#2B7D47", ok=c=>/^#[0-9a-f]{6}$/i.test(c||""), of=t=>[...(KITS[canon(t.id)]||[t.c1,t.c2]),"#F4F6FF","#14182E"].filter(ok);
+  const h=of(d).find(c=>colDist(c,grass)>95)||"#F4F6FF", w=of(a).find(c=>colDist(c,grass)>95&&colDist(c,h)>210)||(lum(h)>.3?"#14182E":"#F4F6FF");
+  const gk=["#F5C542","#FF7A2F","#FF5FB0","#35D6FF","#B6F23C","#9B6BFF"], g1=gk.slice().sort((x,y)=>Math.min(colDist(y,h),colDist(y,w))-Math.min(colDist(x,h),colDist(x,w)));
+  const ring=(c,t)=>{const r=of(t).find(x=>x!==c&&colDist(x,c)>200);return r||(lum(c)>.4?"#14182E":"#F4F6FF")};
+  return [{c:h,r:ring(h,d),gk:g1[0]},{c:w,r:ring(w,a),gk:g1[1]}];
+}
+function shortName(n){ // the name on the pitch: surname, with "van", "De", "Jr." kept
+  const p=n.split(" "); if(p.length<2||/\d$/.test(n)||(p.length===3&&n.length<14&&p.every(x=>x.length<6&&/^[A-Z]/.test(x)))) return n;
+  const part=/^(van|von|de|der|den|di|da|dos|do|del|della|dal|la|le|el|al|ten|ter|bin|ben|mac|st\.?)$/i;
+  let i=p.length-1; if(/^(jr\.?|j[uú]nior|ii|iii|filho|neto)$/i.test(p[i])) i--; while(i>0&&part.test(p[i-1])) i--;
+  return p.slice(i).join(" ");
+}
+function matchView(cv,st,kits){
+  const g=cv.getContext("2d"), P=[], ball={x:52.5,y:34,z:0,car:null,tw:null,rot:0,trail:[],hot:0};
+  const E={P,ball,dead:false,speed:1,t:0,min:0,clk:0,amb:false,pos:0,press:true,camTo:null,onMin:null,net:null};
+  const cam={x:52.5,y:34,z:1}, WAIT=[]; let fade=0, fadeTo=0, last=0, hold=0;
+  st.forEach((S,s)=>S.xi.forEach(x=>P.push({s,row:x.row,slot:x.slot,p:x.p,n:shortName(x.p[0]),gk:x.slot==="GK",x:0,y:0,vx:0,vy:0,ph:rand(0,6.3),tw:null,held:false,off:false,fall:0,dive:0,card:0,key:false})));
+  for(const a of P) if(P.some(b=>b!==a&&b.s===a.s&&b.p[0]!==a.p[0]&&shortName(b.p[0])===shortName(a.p[0]))&&a.p[0].includes(" ")&&a.n!==a.p[0]) a.n=a.p[0][0]+". "+a.n;
+  const live=s=>P.filter(a=>!a.off&&(s===undefined||a.s===s)), dist=(a,x,y)=>Math.hypot(a.x-x,a.y-y);
+  E.live=live; E.find=(s,p)=>P.find(a=>a.s===s&&a.p===p); E.gk=s=>P.find(a=>a.s===s&&a.gk);
+  E.homes=()=>{ for(const s of [0,1]){ const out=live(s).filter(a=>!a.gk), rows=Math.max(...P.filter(a=>a.s===s&&!a.gk).map(a=>a.row)); // ten men spread out over the gap
+    for(let r=0;r<=rows;r++){ const R=out.filter(a=>a.row===r), n=R.length, gap=[0,0,18,21,16.5,13][n]||0; R.forEach((a,i)=>{a.f=rows?r/rows:0;a.dy=(i-(n-1)/2)*gap}) } } };
+  E.homes();
+  function home(a){ // where the formation wants him for the ball's position, in pitch coordinates
+    const fl=a.s===1, bx=fl?PITCH_L-ball.x:ball.x, by=fl?PITCH_W-ball.y:ball.y, k=clamp(bx/PITCH_L,0,1); let x,y;
+    if(a.gk){ x=2.5+k*9; y=34+(by-34)*.18 }
+    else { x=mix(mix(44,87,k),mix(13,52,k),a.f)+Math.sin(E.t*.7+a.ph); y=34+a.dy*(E.pos===a.s?1:.8)+(by-34)*.28+Math.cos(E.t*.6+a.ph) }
+    return fl?[PITCH_L-x,PITCH_W-y]:[x,y];
+  }
+  E.place=(kick)=>{ // everyone to the formation at once; kick: both teams stay in their own half
+    for(const a of live()){ let [x,y]=home(a); if(kick&&!a.gk){ const own=mix(47,17,a.f); x=a.s?PITCH_L-own:own } a.x=x;a.y=y;a.vx=a.vy=0;a.tw=null;a.held=false;a.fall=a.dive=0;a.key=false } };
+  E.free=()=>{ E.sep=false; for(const a of P){ if(a.off) continue; a.tw=null;a.held=false;a.key=false;a.fall=0;a.dive=0 } E.press=true };
+  E.run=(a,x,y,d,ez)=>{ a.held=true; a.tw={x0:a.x,y0:a.y,x1:x,y1:y,t:0,d:Math.max(d,.01),ez} };
+  E.put=(a,x,y)=>{ a.x=x;a.y=y;a.vx=a.vy=0;a.tw=null;a.held=true };
+  E.kick=(x,y,d,o={})=>{ ball.car=null; ball.tw={x0:ball.x,y0:ball.y,x1:x,y1:y,t:0,d:Math.max(d,.01),z:o.z||0,bend:o.bend||0,to:o.to||null}; ball.hot=o.hot?1:0; if(o.hot) ball.trail=[] };
+  E.T=sec=>new Promise((ok,no)=>{ if(E.dead) no(SKIP); else WAIT.push({t:E.t+sec,ok,no}) });
+  E.kill=()=>{ E.dead=true; WAIT.splice(0).forEach(w=>w.no(SKIP)) };
+  E.cut=async fn=>{ fadeTo=1; await E.T(.2); fn(); if(E.camTo) Object.assign(cam,E.camTo); fadeTo=0; await E.T(.15) };
+  function ambientPass(){ // ordinary play while the clock runs
+    const c=ball.car; if(!c) return; const lost=Math.random()<.2, f=c.s?-1:1;
+    const list=live(lost?1-c.s:c.s).filter(a=>a!==c&&!a.gk).map(a=>({a,d:dist(a,c.x,c.y)})).filter(o=>o.d>6&&o.d<34);
+    if(!list.length) return; let best=null,bv=-1; for(const o of list){ const v=Math.random()+(o.a.x-c.x)*f/90-o.d/80; if(!best||v>bv){best=o;bv=v} }
+    const a=best.a, d=best.d/34+.16; a.held=true; const x=clamp(a.x+(a.s?-2:2),6,99), y=clamp(a.y+rand(-2,2),4,64); E.run(a,x,y,d); E.kick(x,y,d,{to:a,z:best.d>24?3:0}); E.pos=a.s;
+  }
+  function step(dt){
+    E.t+=dt;
+    if(E.min<E.clk){ E.min=Math.min(E.clk,E.min+dt*E.rate); E.onMin&&E.onMin(Math.floor(E.min)) }
+    let pr=null; if(E.press){ let bd=1e9; for(const a of live(1-E.pos)) if(!a.gk&&!a.held){ const d=dist(a,ball.x,ball.y); if(d<bd){bd=d;pr=a} } }
+    for(const a of P){ if(a.off&&!a.tw) continue; const ox=a.x, oy=a.y;
+      if(a.tw){ const w=a.tw; w.t=Math.min(w.d,w.t+dt); let k=w.t/w.d; if(w.ez==="out") k=1-Math.pow(1-k,2.2); else if(w.ez==="io") k=k*k*(3-2*k); a.x=mix(w.x0,w.x1,k); a.y=mix(w.y0,w.y1,k); if(w.t>=w.d) a.tw=null; if(dt>0){a.vx=(a.x-ox)/dt;a.vy=(a.y-oy)/dt} }
+      else if(!a.held){ let [x,y]=home(a);
+        if(a===pr){ const gx=a.s?PITCH_L:0, L=Math.hypot(gx-ball.x,34-ball.y)||1; x=ball.x+(gx-ball.x)/L*2.9; y=ball.y+(34-ball.y)/L*2.9 }
+        else if(a===ball.car){ x=a.x; y=a.y }
+        const dx=x-a.x, dy=y-a.y, L=Math.hypot(dx,dy), v=Math.min(E.amb?13:9.5,L*2.2), q=1-Math.exp(-dt*6); a.vx+=(L?dx/L*v:0)*q-a.vx*q; a.vy+=(L?dy/L*v:0)*q-a.vy*q; a.x+=a.vx*dt; a.y+=a.vy*dt; }
+      else { a.vx*=.8;a.vy*=.8 }
+      if(a.card) a.card=Math.min(1,a.card+dt*3); }
+    const Q=live(); for(let i=0;i<Q.length;i++) for(let j=i+1;j<Q.length;j++){ const a=Q[i],b=Q[j]; const both=a.held&&b.held; if(both&&!E.sep) continue; const dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy)||.01; // nobody stands on top of anyone
+      if(d<2.9){ const u=(2.9-d)*Math.min(1,dt*9)/d, wa=both?.5:a.held?0:b.held?1:.5, wb=both?.5:b.held?0:a.held?1:.5; a.x-=dx*u*wa;a.y-=dy*u*wa;b.x+=dx*u*wb;b.y+=dy*u*wb } }
+    const bx=ball.x, by=ball.y;
+    if(ball.tw){ const w=ball.tw; w.t=Math.min(w.d,w.t+dt); const k=w.t/w.d, L=Math.hypot(w.x1-w.x0,w.y1-w.y0)||1, s=w.bend*Math.sin(Math.PI*k);
+      ball.x=mix(w.x0,w.x1,k)-(w.y1-w.y0)/L*s; ball.y=mix(w.y0,w.y1,k)+(w.x1-w.x0)/L*s; ball.z=w.z*4*k*(1-k);
+      if(w.t>=w.d){ ball.tw=null; ball.z=0; ball.hot=0; if(w.to){ ball.car=w.to; hold=rand(.12,.4); if(E.amb){w.to.held=false} } } }
+    else if(ball.car){ const c=ball.car, sp=Math.hypot(c.vx,c.vy), ux=sp>.8?c.vx/sp:(c.s?-1:1), uy=sp>.8?c.vy/sp:0, q=1-Math.exp(-dt*16); ball.x=mix(ball.x,c.x+ux*1.75,q); ball.y=mix(ball.y,c.y+uy*1.75,q); ball.z=0;
+      if(E.amb&&(hold-=dt)<0) ambientPass(); }
+    ball.rot+=Math.hypot(ball.x-bx,ball.y-by)*.9;
+    if(ball.hot) ball.trail.push([ball.x,ball.y,ball.z]); else if(ball.trail.length) ball.trail.splice(0,2);
+    if(ball.trail.length>16) ball.trail.shift();
+    if(E.net) { E.net.t+=dt; if(E.net.t>1.2) E.net=null }
+    const c=E.camTo&&!reduced?E.camTo:{x:52.5,y:34,z:1}, q=1-Math.exp(-dt*3.2); cam.x=mix(cam.x,c.x,q);cam.y=mix(cam.y,c.y,q);cam.z=mix(cam.z,c.z,q);
+    fade+=clamp(fadeTo-fade,-dt*6,dt*6);
+    for(let i=WAIT.length-1;i>=0;i--) if(WAIT[i].t<=E.t) WAIT.splice(i,1)[0].ok();
+  }
+  function draw(){
+    const w=cv.clientWidth, h=cv.clientHeight, dpr=Math.min(2,window.devicePixelRatio||1); if(!w||!h) return;
+    if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){ cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr) }
+    const k=Math.min(w/VIEW_W,h/VIEW_H)*cam.z, hw=w/k/2, hh=h/k/2, cx=clamp(cam.x,Math.min(52.5,hw-4),Math.max(52.5,109-hw)), cy=clamp(cam.y,Math.min(34,hh-3),Math.max(34,71-hh));
+    g.setTransform(dpr*k,0,0,dpr*k,dpr*(w/2-cx*k),dpr*(h/2-cy*k));
+    g.fillStyle="#1F6B3A"; g.fillRect(-60,-60,230,200);
+    for(let i=0;i<14;i++){ g.fillStyle=i%2?"#2B7D47":"#31894F"; g.fillRect(i*7.5,0,7.55,PITCH_W) }
+    g.strokeStyle="rgba(255,255,255,.78)"; g.lineWidth=Math.max(.16,1/k); g.fillStyle="rgba(255,255,255,.85)";
+    const dot=(x,y)=>{g.beginPath();g.arc(x,y,.35,0,7);g.fill()}, arc=(x,y,r,a,b)=>{g.beginPath();g.arc(x,y,r,a,b);g.stroke()};
+    g.strokeRect(0,0,PITCH_L,PITCH_W); g.beginPath(); g.moveTo(52.5,0); g.lineTo(52.5,PITCH_W); g.stroke(); arc(52.5,34,9.15,0,7); dot(52.5,34);
+    for(const s of [0,1]){ const X=x=>s?PITCH_L-x:x, box=(d,hy)=>g.strokeRect(Math.min(X(0),X(d)),34-hy,d,hy*2), t=Math.acos(5.5/9.15);
+      box(16.5,20.16); box(5.5,9.16); dot(X(11),34); s?arc(94,34,9.15,Math.PI-t,Math.PI+t):arc(11,34,9.15,-t,t);
+      for(const y of [0,PITCH_W]){ const a0=s?(y?Math.PI:Math.PI/2):(y?-Math.PI/2:0); arc(X(0),y,1,a0,a0+Math.PI/2) }
+      const N=E.net&&E.net.s===s?E.net:null, bul=N?Math.sin(N.t*16)*Math.exp(-N.t*4)*.9+Math.exp(-N.t*2.5)*.7:0, back=y=>X(-2.3-(N?bul*Math.exp(-Math.pow((y-N.y)/1.4,2)):0)); // the net gives where the ball hits it
+      g.save(); g.fillStyle="rgba(255,255,255,.1)"; g.fillRect(Math.min(X(0),X(-2.3)),30.34,2.3,7.32); g.strokeStyle="rgba(255,255,255,.5)"; g.lineWidth=Math.max(.07,.6/k);
+      for(let y=30.34;y<37.7;y+=.732){ g.beginPath(); g.moveTo(X(0),y); g.lineTo(back(y),y); g.stroke() }
+      for(const q of [.35,.68,1]){ g.beginPath(); for(let y=30.34;y<37.7;y+=.366) g.lineTo(X(0)+(back(y)-X(0))*q,y); g.stroke() }
+      g.strokeStyle="#fff"; g.lineWidth=Math.max(.3,1.6/k); g.beginPath(); g.moveTo(X(0),30.34); g.lineTo(X(0),37.66); g.stroke(); g.fillStyle="#fff"; for(const y of [30.34,37.66]){ g.beginPath(); g.arc(X(0),y,.32,0,7); g.fill() } g.restore(); g.fillStyle="rgba(255,255,255,.85)"; }
+    const r=clamp(1.35,6/k,20/k), fs=clamp(1.75,9/k,15/k), names=k*1.75>=8.6||cam.z>1.3, order=P.filter(a=>!a.off||a.tw).sort((a,b)=>a.key-b.key||a.y-b.y);
+    for(const a of order){ g.fillStyle="rgba(0,0,0,.28)"; g.beginPath(); g.ellipse(a.x+r*.25,a.y+r*.35,r*1.05,r*.95,0,0,7); g.fill() }
+    for(const a of order){ const K=kits[a.s]; g.save(); g.translate(a.x,a.y);
+      if(a.key){ g.strokeStyle="#F5C542"; g.lineWidth=r*.2; g.beginPath(); g.arc(0,0,r*1.42,0,7); g.stroke() }
+      g.save(); if(a.dive) g.scale(1-.22*a.dive,1+.7*a.dive); if(a.fall) { g.rotate(.5); g.scale(1+.45*a.fall,1-.35*a.fall) }
+      g.fillStyle=a.gk?K.gk:K.c; g.strokeStyle=a.gk?"#14182E":K.r; g.lineWidth=r*.24; g.beginPath(); g.arc(0,0,r*.9,0,7); g.fill(); g.stroke(); g.restore();
+      if(r*k>=9.5){ g.fillStyle=textOn(a.gk?K.gk:K.c); g.font=`800 ${r*.82}px "Barlow Condensed","Arial Narrow",sans-serif`; g.textAlign="center"; g.textBaseline="middle"; g.fillText(a.slot,0,r*.06) }
+      g.restore(); }
+    if(names||order.some(a=>a.key)){ g.font=`700 ${fs}px "Barlow Condensed","Arial Narrow",sans-serif`; g.textAlign="center"; g.textBaseline="top"; g.lineJoin="round"; g.lineWidth=fs*.26; g.strokeStyle="rgba(5,20,12,.78)";
+      const put=[]; for(const a of order.slice().sort((a,b)=>b.key-a.key||b.gk-a.gk)) if(names||a.key){ const y=a.y+r*(a.key?1.5:1.12)+(a.dive?r*.5:0), w=(a.w??=g.measureText(a.n).width/fs)*fs/2; // names that would cover another name are left out
+        if(!a.key&&put.some(q=>Math.abs(q.x-a.x)<q.w+w&&Math.abs(q.y-y)<fs*.85)) continue; put.push({x:a.x,y,w}); g.strokeText(a.n,a.x,y); g.fillStyle=a.key?"#FFE08A":"#fff"; g.fillText(a.n,a.x,y) } }
+    if(ball.trail.length>1){ g.lineCap="round"; for(let i=1;i<ball.trail.length;i++){ const [x0,y0,z0]=ball.trail[i-1],[x1,y1,z1]=ball.trail[i]; g.strokeStyle=`rgba(255,255,255,${.5*i/ball.trail.length})`; g.lineWidth=.55*i/ball.trail.length+.1; g.beginPath(); g.moveTo(x0,y0-z0*.5); g.lineTo(x1,y1-z1*.5); g.stroke() } }
+    const br=clamp(.72,4/k,9/k)*(1+ball.z*.07); g.fillStyle="rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(ball.x+.3+ball.z*.35,ball.y+.35+ball.z*.3,br*.95,br*.8,0,0,7); g.fill();
+    g.save(); g.translate(ball.x,ball.y-ball.z*.5); g.rotate(ball.rot); g.fillStyle="#fff"; g.strokeStyle="#111"; g.lineWidth=br*.16; g.beginPath(); g.arc(0,0,br,0,7); g.fill(); g.stroke(); g.fillStyle="#1a1a1a";
+    g.beginPath(); g.arc(0,0,br*.34,0,7); g.fill(); for(let i=0;i<5;i++){ const t=i*1.2566; g.beginPath(); g.arc(Math.cos(t)*br*.78,Math.sin(t)*br*.78,br*.2,0,7); g.fill() } g.restore();
+    for(const a of P) if(a.card){ const s=a.card<1?1+.6*(1-a.card):1, u=Math.max(r,7/k); g.save(); g.translate(a.x+u*1.25,a.y-u*1.7); g.rotate(.14); g.scale(s,s); g.fillStyle="#E8202F"; g.strokeStyle="#fff"; g.lineWidth=u*.13; g.beginPath(); g.rect(-u*.55,-u*.8,u*1.1,u*1.6); g.fill(); g.stroke(); g.restore() }
+    if(fade>.01){ g.setTransform(1,0,0,1,0,0); g.fillStyle=`rgba(7,20,24,${fade*.96})`; g.fillRect(0,0,cv.width,cv.height) }
+  }
+  E.rate=6.4; E.place(true);
+  (function frame(now){ if(!cv.isConnected){ E.kill(); return }
+    const dt=last?Math.min(.12,(now-last)/1000):0; last=now;
+    if(!E.dead&&!document.getElementById("tOv")){ const n=Math.ceil(dt*E.speed/.034)||1; for(let i=0;i<n&&!E.dead;i++) step(dt*E.speed/n) } // an open squad list pauses the match
+    draw(); requestAnimationFrame(frame) })(performance.now());
+  return E;
+}
+/* Every scene is written as if the attackers play to the right; side 1 is turned around. */
+async function playMatch(E,r,ui){
+  const {T,run,ball}=E, mx=(s,x)=>s?PITCH_L-x:x, my=(s,y)=>s?PITCH_W-y:y;
+  const go=(s,a,x,y,d,ez)=>run(a,mx(s,x),my(s,y),d,ez), put=(s,a,x,y)=>E.put(a,mx(s,x),my(s,y)), kickTo=(s,x,y,d,o={})=>E.kick(mx(s,x),my(s,y),d,{...o}); // a half turn keeps the curl
+  const look=(s,x,y,z)=>{ E.camTo={x:mx(s,x),y:my(s,y),z} }, wide=()=>{ E.camTo=null };
+  const mates=(s,...no)=>E.live(s).filter(a=>!a.gk&&!no.includes(a));
+  const near=(s,x,y,...no)=>mates(s,...no).sort((a,b)=>Math.hypot(a.x-mx(s,x),a.y-my(s,y))-Math.hypot(b.x-mx(s,x),b.y-my(s,y)))[0];
+  const score=[0,0]; let lastStyle=[];
+  async function open(s,list){ // the ball finds the first man while everybody gets to his starting spot; list: [player,x,y], first = on the ball
+    E.amb=false; E.pos=s; for(const a of E.live()) a.held=false; E.press=true;
+    const far=Math.max(...list.map(([a,x,y])=>Math.hypot(a.x-mx(s,x),a.y-my(s,y)))), d=clamp(far/15,.7,1.5), [c,x,y]=list[0], L=Math.hypot(ball.x-mx(s,x),ball.y-my(s,y));
+    for(const [a,x,y] of list) go(s,a,x,y,d,"io"); look(s,x+14,mix(y,34,.5),1.5);
+    if(ball.car!==c) kickTo(s,x+1.2,y,d,{to:c,z:L>28?3.5:0}); tap(.25); await T(d);
+  }
+  const pass=async(s,a,x,y,d,o={})=>{ tap(o.z?.6:.4); kickTo(s,x,y,d,{...o,to:o.first?null:a}); await T(d) };
+  async function shoot(s,S,e,o={}){ // from wherever the ball is now to the outcome that was already decided
+    const fx=s?PITCH_L-ball.x:ball.x, fy=s?PITCH_W-ball.y:ball.y, gk=E.gk(1-s), up=oneOf([-1,1]), t=e.type;
+    const ty=t==="goal"?34+up*rand(2.1,3.1):t==="save"?34+up*rand(.9,2.9):t==="post"?34+up*3.55:34+up*rand(5,8.5);
+    const tx=t==="goal"?106.5:t==="save"?103.3:t==="post"?104.8:108.6, d=Math.max(o.pen?.42:.36,Math.hypot(tx-fx,ty-fy)/(o.head?21:27)), bend=o.bend||0;
+    S.key=true; look(s,97,34,o.pen?2.3:1.9); o.head?tap(.7):kick();
+    kickTo(s,tx,ty,d,{hot:true,z:o.z??.6,bend});
+    const gy=t==="save"?ty-up*.9:o.pen&&Math.random()<.65?34-up*2.4:t==="goal"?34+up*rand(.1,.7):34+up*1.9; // the keeper's dive
+    go(s,gk,t==="save"?103.9:104,gy,d,"out"); const dv=(async()=>{ await T(d*.45); gk.dive=1 })(); dv.catch(()=>{});
+    await T(d); return {ty,up,gk};
+  }
+  async function outcome(s,S,e,o){ // what follows the shot: net, hands, post or stands
+    const {ty,up,gk}=await shoot(s,S,e,o), so=o&&o.so;
+    if(e.type==="goal"){ E.net={s:1-s,y:my(s,ty),t:0}; E.kick(mx(s,106.9),my(s,ty),.1); cheer(1); if(!so) score[s]++; ui.moment(e,score); ui.cap(e); return }
+    ui.moment(e,score); ui.cap(e);
+    if(e.type==="save"){ thud(); if(Math.random()<.5&&!so){ ball.tw=null; ball.car=gk; E.caught=gk } else kickTo(s,rand(97,101),34+up*rand(10,17),.7,{z:1.5}) ; cheer(.35) }
+    else if(e.type==="post"){ ping(); kickTo(s,rand(92,97),34+up*rand(7,14),.75,{z:.8}); cheer(.5) }
+    else { kickTo(s,111.5,34+(ty-34)*1.45,.22); cheer(.4) }
+  }
+  async function party(s,S){ // scorer to the corner flag, team-mates after him
+    const c=oneOf([5,63]), gk=E.gk(1-s), away=E.live(1-s); E.press=false; E.sep=true; look(s,94,mix(c,34,.45),1.75);
+    go(s,S,100.5,c,1.05,"io"); const m=mates(s,S).sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y)).slice(0,6);
+    m.forEach((a,i)=>{ const t=i*1.05+.6; go(s,a,100.5-3.3*Math.abs(Math.cos(t))-.4*i,clamp(c+(c<34?1:-1)*(1.4+2.7*Math.sin(t*.8)+i*.45),1.5,66.5),1.25+i*.09,"io") });
+    for(const a of away) if(!a.gk) a.held=true; await T(.25); gk.dive=0; await T(1.75);
+  }
+  const kickoff=async s=>{ await E.cut(()=>{ ui.capOff(); E.camTo=null; ball.tw=null; ball.car=null; ball.trail=[]; ball.x=52.5; ball.y=34; ball.z=0; E.free(); E.pos=s; E.place(true); const c=mates(s).sort((a,b)=>a.f-b.f||Math.abs(a.dy)-Math.abs(b.dy))[0]; c.x=mx(s,51); c.y=34; ball.car=c }) };
+  function styleFor(S){ // how the move is built, by where the man plays
+    const k=S.slot, A=k==="CB"?["corner","corner","corner","freekick"]:k==="LB"||k==="RB"?["long","cutback","freekick","cross"]:k==="CDM"?["long","long","corner","freekick"]:k==="CM"||k==="CAM"?["long","onetwo","cutback","through","freekick","solo"]
+      :k==="ST"?["through","cross","cutback","onetwo","counter","solo","corner"]:["solo","through","cutback","counter","onetwo","cross","freekick"];
+    const B=A.filter(x=>!lastStyle.includes(x)), x=oneOf(B.length?B:A); lastStyle=[x,...lastStyle].slice(0,3); return x;
+  }
+  async function build(s,S,style){ // the build-up; ends with the ball at the shooter's feet or head. Returns how he hits it
+    const fl=Math.random()<.5, f=y=>fl?68-y:y; S.key=true;
+    if(style==="through"){ const M=near(s,56,f(36),S); await open(s,[[M,56,f(36)],[S,72,f(27)]]);
+      go(s,M,61,f(36),.45); await T(.25); go(s,S,89,f(28),1.35); await T(.2); look(s,90,34,1.75); await pass(s,S,90,f(28),1.15,{}); go(s,S,93,f(30),.35); await T(.35); return {} }
+    if(style==="cross"){ const W=near(s,74,f(9),S), R=near(s,80,f(48),S,W); await open(s,[[W,74,f(9)],[S,80,f(42)],[R,78,f(54)]]);
+      go(s,W,95,f(8),1.35); go(s,S,86,f(40),1.35); go(s,R,90,f(47),1.6); look(s,92,34,1.6); await T(1.35); go(s,S,96,f(35),.85); await pass(s,S,97,f(35),.85,{z:4.5,first:1}); return {head:1,z:.3} }
+    if(style==="cutback"){ const W=near(s,78,f(12),S); await open(s,[[W,78,f(12)],[S,76,f(38)]]);
+      go(s,W,100,f(17),1.35); await T(.5); look(s,95,34,1.75); go(s,S,91,f(34),1.35); await T(.85); await pass(s,S,92,f(34),.5,{first:1}); return {} }
+    if(style==="long"){ const M=near(s,63,f(44),S); await open(s,[[M,63,f(44)],[S,70,f(29)]]);
+      go(s,S,74,f(31),.6); await pass(s,S,75,f(31),.6); go(s,S,80,f(32),.6); look(s,92,34,1.6); await T(.6); return {z:1.2,bend:oneOf([-1.3,1.3])} }
+    if(style==="solo"){ await open(s,[[S,58,f(13)]]); const D=mates(1-s).sort((a,b)=>Math.hypot(a.x-mx(s,72),a.y-my(s,f(20)))-Math.hypot(b.x-mx(s,72),b.y-my(s,f(20))));
+      go(s,D[0],71,f(15),.75); look(s,82,mix(f(22),34,.5),1.7); go(s,S,69,f(13.5),.7); await T(.7); go(s,S,75,f(20),.5); go(s,D[1],83,f(23),.75); go(s,D[0],72,f(14),.4,"out"); await T(.5); D[0].held=false;
+      go(s,S,81,f(21),.4); await T(.4); go(s,S,87,f(28),.5); look(s,95,34,1.8); await T(.5); D[1].held=false; go(s,S,92,f(30),.35); await T(.35); return {} }
+    if(style==="onetwo"){ const Q=near(s,82,f(39),S); await open(s,[[S,68,f(28)],[Q,81,f(39)]]);
+      go(s,S,74,f(30),.45); await T(.45); go(s,S,90,f(31),1.1); look(s,92,34,1.75); await pass(s,Q,82,f(39),.42); await T(.1); await pass(s,S,91,f(31),.58); go(s,S,93,f(32),.2); await T(.2); return {} }
+    if(style==="counter"){ const M=near(s,32,f(38),S); await open(s,[[M,32,f(38)],[S,48,f(26)]]);
+      go(s,S,62,f(22),.95); await pass(s,S,63,f(22),.95,{z:2}); look(s,84,34,1.6); go(s,S,89,f(30),1.85); const D=near(1-s,70,f(30)); await T(.9); if(!D.gk) go(s,D,87,f(35),1); await T(.95); return {} }
+    // set pieces start after a quick cut
+    const corner=style==="corner", tk=corner?mates(s,S).filter(a=>a.slot!=="CB").sort((a,b)=>b.p[6]-a.p[6])[0]:S, by=f(rand(25,29)), bx=rand(79,82);
+    await E.cut(()=>{ E.amb=false; E.free(); E.pos=s; E.press=false; ball.tw=null; ball.trail=[]; ball.z=0; S.key=true;
+      if(corner){ ball.x=mx(s,104.3); ball.y=my(s,f(.7)) } else { ball.x=mx(s,bx); ball.y=my(s,by) } E.place(); S.key=true;
+      const at=mates(s,S,tk).sort((a,b)=>a.f-b.f), df=mates(1-s).sort((a,b)=>b.f-a.f); ball.car=null;
+      if(corner){ put(s,tk,104.9,f(.2)); put(s,S,88,f(42)); [[97,31.5],[93,34.5],[95,43.5],[88,29]].forEach(([x,y],i)=>at[i]&&put(s,at[i],x,f(y)));
+        [[100.5,30],[99.5,37.5],[96,26.5],[94,39],[98,45]].forEach(([x,y],i)=>df[i]&&put(s,df[i],x,f(y))); put(s,E.gk(1-s),104,34); look(s,94,34,1.75) }
+      else { put(s,tk,bx-4.5,by+(fl?2:-2)); const L=Math.hypot(105-bx,34-by), ux=(105-bx)/L, uy=(34-by)/L; df.slice(0,4).forEach((a,i)=>put(s,a,bx+ux*9.15-uy*(i-1.5)*2.5,by+uy*9.15+ux*(i-1.5)*2.5));
+        [[91,44],[92,37],[90,50]].forEach(([x,y],i)=>{ at[i]&&put(s,at[i],x,f(y)); df[i+4]&&put(s,df[i+4],x+2.2,f(y-1)) }); put(s,E.gk(1-s),103.6,34+(by>34?-1:1)); look(s,92,34,1.7) } });
+    await T(.75);
+    if(corner){ go(s,S,97.5,f(34.5),.95,"io"); await pass(s,S,98.3,f(34.5),.95,{z:5,first:1}); return {head:1,z:.3} }
+    go(s,tk,bx-1.2,by-.3,.55); await T(.55); return {z:3,bend:(by>34?1:-1)*oneOf([1.6,2.4])};
+  }
+  const tackle=async(s,A,D,x,y)=>{ // D brings A down at x,y
+    go(s,D,x+1.2,y+.5,.45,"out"); go(s,A,x,y,.45); await T(.42); thud(); A.fall=1; ball.car=null; kickTo(s,x+5,y+rand(-4,4),.6); whistle(); E.press=false; for(const a of E.live()) if(a!==A&&a!==D) a.held=false; };
+  async function spotKick(s,S,e,so){ // taker S, ball on the spot
+    await T(so?.25:.55); go(s,S,92.6,33.75,.42); await T(.42); await outcome(s,S,e,{pen:1,z:.5,so});
+  }
+  async function penalty(e){ const s=e.side, A=oneOf(mates(s).filter(a=>a.f<.7)), fl=Math.random()<.5, f=y=>fl?68-y:y; A.key=true;
+    await open(s,[[A,76,f(20)]]); const dd=mates(1-s).sort((a,b)=>Math.hypot(a.x-mx(s,92),a.y-my(s,f(27)))-Math.hypot(b.x-mx(s,92),b.y-my(s,f(27))))[0];
+    look(s,92,34,1.75); go(s,A,87,f(25),.75); go(s,dd,92,f(30),.75); await T(.75); await tackle(s,A,dd,91.5,f(27)); ui.cap({type:"pen",side:s,p:null}); cheer(.5); await T(1.15);
+    const S=E.find(s,e.p);
+    await E.cut(()=>{ ui.capOff(); E.free(); E.pos=s; E.press=false; ball.tw=null; ball.car=null; ball.z=0; ball.trail=[]; ball.x=mx(s,94); ball.y=34; E.place(); S.key=true; put(s,S,88.5,32.6); put(s,E.gk(1-s),104.6,34);
+      const q=[...mates(s,S).sort((a,b)=>a.f-b.f).slice(0,4),...mates(1-s).sort((a,b)=>b.f-a.f).slice(0,5)], sp=[[86,20],[85,26],[85,42],[86,49],[86,23],[83.5,29],[83.5,39],[86,45],[87,16]]; q.forEach((a,i)=>put(s,a,...sp[i])); look(s,95,34,2.1) });
+    await spotKick(s,S,e); return S; }
+  async function redCard(e){ const s=1-e.side, D=E.find(e.side,e.p), fl=Math.random()<.5, f=y=>fl?68-y:y, x0=rand(48,60), y0=f(rand(18,28)), A=near(s,x0,y0); 
+    await open(s,[[A,x0,y0]]); D.key=true; look(s,x0+16,y0,1.8); go(s,A,x0+10,y0+1,.95); const far=Math.hypot(D.x-mx(s,x0+13),D.y-my(s,y0+1)); go(s,D,x0+15,y0+2.5,clamp(far/12,.8,.95)); await T(.95);
+    await tackle(s,A,D,x0+14,y0+1.5); cheer(.3); await T(.75); D.card=.01; whistle(); ui.moment(e,score); ui.cap(e); await T(1.15);
+    D.off=true; E.homes(); A.fall=0; D.key=false; const out=D.y<34?-4:72; run(D,D.x,out,1.5); await T(1.1); D.card=0; ui.capOff(); ball.tw=null; E.kick(A.x,A.y,.4,{to:A}); E.pos=s; E.press=true; await T(.45); }
+  async function moment(e){
+    if(e.type==="red") await redCard(e);
+    else { let S; if(e.pen) S=await penalty(e); else { S=E.find(e.side,e.p); const o=await build(e.side,S,styleFor(S)); await outcome(e.side,S,e,o) }
+      if(e.type==="goal"){ await party(e.side,S); await kickoff(1-e.side); return }
+      await T(1.35); ui.capOff(); const gk=E.gk(1-e.side), held=E.caught===gk; E.caught=null;
+      if(!held){ const s=e.side; if(e.type==="miss"){ await E.cut(()=>{ ball.tw=null; ball.trail=[]; E.free(); ball.x=mx(s,99.5); ball.y=34; E.pos=1-s; E.place(); put(s,gk,101,34); ball.car=gk; E.camTo=null }) } else { const D=mates(1-s).sort((a,b)=>Math.hypot(a.x-ball.x,a.y-ball.y)-Math.hypot(b.x-ball.x,b.y-ball.y))[0]; run(D,ball.x,ball.y,.4); await T(.4); ball.car=D } }
+      E.pos=1-e.side; }
+    E.free(); wide();
+  }
+  async function clockTo(m){ if(E.min<45&&m>45){ await clockTo(45); E.amb=false; whistle(2); ui.cap({type:"ht"}); await T(1.1); await kickoff(1) }
+    if(m>E.min){ E.amb=true; E.clk=m; await T((m-E.min)/E.rate+.02); E.min=m } E.amb=false; ui.clock(m+"'"); }
+  async function shootoutShow(){ const so=r.so, n=[0,0], got=[0,0], W=[mates(0),mates(1)], f=so.seq[0].side;
+    await E.cut(()=>{ ui.capOff(); ui.pens([]); E.free(); E.press=false; E.amb=false; ball.tw=null; ball.car=null; ball.trail=[]; ball.x=94; ball.y=34; ball.z=0;
+      W.forEach((w,s)=>w.forEach((a,i)=>E.put(a,s?50:45.5,20+i*3))); E.put(E.gk(1-f),104.6,34); E.put(E.gk(f),102.6,22.5); const a=E.find(f,so.seq[0].p); E.put(a,84,31); look(0,92,34,2.05) });
+    whistle(); await T(.5);
+    for(let i=0;i<so.seq.length;i++){ const k=so.seq[i], S=E.find(k.side,k.p), nx=so.seq[i+1], gk=E.gk(1-k.side), ot=E.gk(k.side); S.key=true;
+      run(S,88.6,32.7,.75,"io"); if(i){ ball.tw=null; ball.car=null; ball.trail=[]; E.net=null; ball.x=94; ball.y=34; ball.z=0; gk.dive=ot.dive=0; run(gk,104.6,34,.7,"io"); run(ot,102.6,22.5,.7,"io") }
+      if(nx){ const N=E.find(nx.side,nx.p); if(N!==S){ E.put(N,69,34); run(N,82,nx.side?37.5:30.5,2.2) } }
+      await T(.75); await spotKick(0,S,k,true); ui.pens(so.seq.slice(0,i+1)); S.key=false; await T(.85); ui.capOff(); run(S,70,S.y<33?20:46,1.6); look(0,92,34,2.05); }
+    const ws=so.a>so.b?0:1, last=so.seq[so.seq.length-1], hero=last.side===ws?E.find(ws,last.p):E.gk(ws); cheer(1); hero.dive=0; hero.key=true; E.sep=true; run(hero,90,34,.8,"io");
+    W[ws].filter(a=>a!==hero).forEach((a,i)=>{ const t=i*.66; if(a.x<72) E.put(a,68+i%3,22+i*2.6); run(a,90+Math.cos(t)*(3.6+i%2*2.6),34+Math.sin(t)*(3.6+i%2*2.6),1.3+i*.05,"io") }); await T(2);
+  }
+  whistle(); ball.car=mates(0).sort((a,b)=>a.f-b.f||Math.abs(a.dy)-Math.abs(b.dy))[0]; ball.car.x=51; ball.car.y=34; await T(.5);
+  for(const e of r.ev){ await clockTo(e.m); await moment(e) }
+  await clockTo(90); whistle(3); if(r.so){ ui.cap({type:"pens"}); await T(1.3); await shootoutShow() } else { ui.cap({type:"ft"}); await T(1.1) }
 }
 // drawn icons, so both buttons match whatever font the device uses (▶ and ⏭ came from different fallback fonts)
 const ICO={play:`<svg class="ic" viewBox="0 0 16 16"><path d="M3 1.5 14 8 3 14.5z" fill="currentColor"/></svg>`,
@@ -1122,28 +1421,53 @@ function openMatch(){
   document.getElementById("pCancel").onclick=()=>{closePop();cancelTurn()};
   const sim=document.getElementById("mSim"); if(sim){ sim.onclick=()=>playSim(d,a); document.getElementById("mEnd").onclick=()=>playSim(d,a,true) }
 }
-async function playSim(d,a,fast){ // fast: jump straight to the final score; the button stays during the sim to skip ahead
-  const r=simulate(d.id,a.id); busy=true; renderSide();
-  const ctl=document.getElementById("mCtl"); ctl.innerHTML=fast?"":`<button class="primary" id="mEnd">${ICO.end}${L("simEnd")}</button>`;
-  if(!fast) document.getElementById("mEnd").onclick=()=>{fast=true;ctl.innerHTML=""}; const sc=document.getElementById("mScore"), cl=document.getElementById("mClock"), evb=document.getElementById("mEv");
-  sc.className="score"; sc.textContent="0 – 0"; evb.hidden=false; cl.hidden=false;
-  const wait=ms=>fast?null:new Promise(res=>setTimeout(res,reduced?0:ms));
-  let h=0,g=0,i=0;
-  for(let m=0;m<=90;m++){
-    cl.textContent=m+"'";
-    while(i<r.ev.length&&r.ev[i].m===m){ const e=r.ev[i++]; e.side?g++:h++; sc.textContent=`${h} – ${g}`; if(!fast) kick();
-      const row=`<div class="ev ${e.side?"":"evL"}">${e.side?"":`${esc(e.p[0])} <b>${e.m}'</b>`}${e.side?`<b>${e.m}'</b> ${esc(e.p[0])}`:""}</div>`;
-      evb.insertAdjacentHTML("beforeend",e.side?`<div></div>${row}`:`${row}<div></div>`); await wait(500); }
-    await wait(55);
-  }
-  cl.textContent=L("ft");
-  if(r.so){ const pe=document.getElementById("mPens"); pe.hidden=false; let x="",y="";
-    const draw=()=>{pe.innerHTML=`<b>${L("pens")}</b><div class="pl">${tn(d)} <i class="dots">${x}</i></div><div class="pl">${tn(a)} <i class="dots">${y}</i></div>`};
-    draw(); for(const [u,v] of r.so.seq){ await wait(350); x+=u?"<b class=ok>●</b>":"<b class=miss>●</b>"; draw(); await wait(350); y+=v?"<b class=ok>●</b>":"<b class=miss>●</b>"; draw(); }
-    const w=T[r.win]; pe.insertAdjacentHTML("beforeend",`<div>${L("penWin").replace("{t}",tn(w)).replace("{a}",Math.max(r.so.a,r.so.b)).replace("{b}",Math.min(r.so.a,r.so.b))}</div>`); }
-  fanfare(); busy=false; renderSide();
-  document.getElementById("mCtl").innerHTML=`<button class="primary" id="mGo">${L("cont")}</button>`;
-  document.getElementById("mGo").onclick=()=>stealPick(r.win);
+const EVICO={goal:`<svg class="ei" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#fff"/><path d="M10 6l3.8 2.8-1.45 4.5h-4.7L6.2 8.8z" fill="#10142c"/><path d="M10 6V1.6M13.8 8.8l4.2-1.5M12.35 13.3l2.6 3.5M7.65 13.3l-2.6 3.5M6.2 8.8 2 7.3" stroke="#10142c" stroke-width="1.4"/></svg>`,
+  save:`<svg class="ei" viewBox="0 0 20 20"><path d="M5 18v-4L2.6 9.8a1.2 1.2 0 0 1 2-1.3L6 10V3.6a1.1 1.1 0 0 1 2.2 0V8V2.4a1.1 1.1 0 0 1 2.2 0V8V3a1.1 1.1 0 0 1 2.2 0v5.4V5a1.1 1.1 0 0 1 2.2 0v7.4L14 18z" fill="#35D6FF"/></svg>`,
+  miss:`<svg class="ei" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="#9AA5CF" stroke-width="3" stroke-linecap="round"/></svg>`,
+  post:`<svg class="ei" viewBox="0 0 20 20"><path d="M3 18V4h14v14" fill="none" stroke="#F5C542" stroke-width="2.6"/><circle cx="6.6" cy="9" r="3" fill="#fff"/></svg>`,
+  red:`<svg class="ei" viewBox="0 0 20 20"><rect x="5" y="2" width="10.5" height="16" rx="1.6" fill="#FF3546"/></svg>`};
+const dotsOf=(seq,s)=>seq.filter(k=>k.side===s).map(k=>k.type==="goal"?"<b class=ok>●</b>":"<b class=miss>●</b>").join("");
+const penLine=r=>L("penWin").replace("{t}",tn(T[r.win])).replace("{a}",Math.max(r.so.a,r.so.b)).replace("{b}",Math.min(r.so.a,r.so.b));
+const SPKEY="football-imperialism-speed";
+let simSpeed=1; try{simSpeed=localStorage.getItem(SPKEY)==="2"?2:1}catch(e){}
+function playSim(d,a,fast){ // fast: jump straight to the final score
+  const r=simulate(d.id,a.id); busy=true; renderSide(); return fast?showResult(r,d,a):watchMatch(r,d,a);
+}
+function finishSim(r){ fanfare(); busy=false; renderSide(); document.getElementById("mCtl").innerHTML=`<button class="primary" id="mGo">${L("cont")}</button>`; document.getElementById("mGo").onclick=()=>stealPick(r.win) }
+function showResult(r,d,a){ // the final score without watching: goals, red cards and missed penalties, then any shootout
+  const sc=document.getElementById("mScore"), cl=document.getElementById("mClock"), evb=document.getElementById("mEv"), pe=document.getElementById("mPens");
+  sc.className="score"; sc.textContent=`${r.gh} – ${r.ga}`; evb.hidden=cl.hidden=false; cl.textContent=L("ft");
+  evb.innerHTML=r.ev.filter(e=>e.type==="goal"||e.type==="red"||e.pen).map(e=>{ const n=esc(e.p[0])+(e.pen?` <small>(${L("penS")})</small>`:""), i=EVICO[e.type], m=`<b>${e.m}'</b>`;
+    return e.side?`<div></div><div class="ev">${i} ${m} ${n}</div>`:`<div class="ev evL">${n} ${m} ${i}</div><div></div>` }).join("");
+  if(r.so){ pe.hidden=false; pe.innerHTML=`<b>${L("pens")}</b><div class="pl">${tn(d)} <i class="dots">${dotsOf(r.so.seq,0)}</i></div><div class="pl">${tn(a)} <i class="dots">${dotsOf(r.so.seq,1)}</i></div><div>${penLine(r)}</div>` }
+  finishSim(r);
+}
+async function watchMatch(r,d,a){
+  const box=document.getElementById("simBox"), TT=[d,a]; box.classList.add("live");
+  ["mEv","mPens"].forEach(id=>document.getElementById(id).remove());
+  const sc=document.getElementById("mScore"), cl=document.getElementById("mClock"), mid=document.createElement("div"); mid.className="mid"; sc.replaceWith(mid); mid.append(sc,cl); sc.className="score"; sc.textContent="0 – 0"; cl.hidden=false; cl.textContent="0'";
+  document.getElementById("mCtl").insertAdjacentHTML("beforebegin",`<div class="mBody"><div class="feed fL" id="mFL"></div><div class="mPitch"><canvas id="mCv" role="img" aria-label="${esc(d.name)} – ${esc(a.name)}"></canvas><div class="soBox" id="mSo" hidden></div><div class="cap" id="mCap" aria-live="polite"></div></div><div class="feed fR" id="mFR"></div></div>`);
+  const ctl=document.getElementById("mCtl"); ctl.innerHTML=`<div class="liveBtns"><button id="mSpeed"></button><button class="primary" id="mEnd">${ICO.end}${L("simEnd")}</button><button id="mSnd" aria-label="${L("soundOn")}"></button></div>`;
+  const kits=kitsFor(d,a), E=matchView(document.getElementById("mCv"),r.st,kits), cap=document.getElementById("mCap");
+  const row=e=>`<div class="fe ${e.type}"><b>${e.m}'</b>${EVICO[e.type]}<span class="fn"><i class="full">${esc(e.p[0])}</i><i class="sn">${esc(shortName(e.p[0]))}</i>${e.pen?` <small>(${L("penS")})</small>`:""}${e.type==="goal"?"":` <small>${L("l_"+e.type)}</small>`}</span></div>`;
+  const ui={ clock:t=>{cl.textContent=t}, score:s=>{sc.textContent=`${s[0]} – ${s[1]}`},
+    moment:(e,s)=>{ if(e.m===undefined) return; ui.score(s); if(e.type==="goal"){ sc.classList.remove("bump"); void sc.offsetWidth; sc.classList.add("bump") } const f=document.getElementById(e.side?"mFR":"mFL"); f.insertAdjacentHTML("beforeend",row(e)); f.scrollTop=f.scrollHeight },
+    cap:e=>{ const t=e.side===undefined?null:TT[e.side], k=kits[e.side], who=!e.p?"":e.type==="save"?r.st[1-e.side].xi.find(x=>x.slot==="GK").p[0]:e.p[0]; // a save belongs to the keeper
+      cap.className="cap"; void cap.offsetWidth; cap.className="cap on "+e.type; if(k) cap.style.setProperty("--kit",k.c);
+      cap.innerHTML=`${e.type==="goal"&&t?crestSVG(t):""}<div><b>${L({ht:"ht",ft:"ft",pens:"pens"}[e.type]||"c_"+e.type)}</b>${who?`<span>${esc(who)}</span>`:""}</div>` },
+    capOff:()=>{ cap.className="cap" },
+    pens:seq=>{ const b=document.getElementById("mSo"), n=s=>seq.filter(k=>k.side===s&&k.type==="goal").length; b.hidden=false; b.innerHTML=TT.map((t,s)=>`<div>${crestSVG(t)}<span class="sh">${esc(t.short)}</span><i class="dots">${dotsOf(seq,s)}</i><b>${n(s)}</b></div>`).join("") } };
+  E.onMin=m=>ui.clock(m+"'");
+  const sp=document.getElementById("mSpeed"), drawSp=()=>{ E.speed=simSpeed; sp.innerHTML=`${L("speed")} <b>${simSpeed}×</b>`; sp.setAttribute("aria-pressed",simSpeed===2); sp.classList.toggle("on",simSpeed===2) }; drawSp();
+  sp.onclick=()=>{ simSpeed=simSpeed===2?1:2; try{localStorage.setItem(SPKEY,simSpeed)}catch(e){} drawSp() };
+  const sn=document.getElementById("mSnd"), drawSn=()=>{ sn.textContent=soundOn?"🔊":"🔇"; sn.setAttribute("aria-label",L(soundOn?"soundOn":"soundOff")) }; drawSn(); sn.onclick=()=>{ document.getElementById("bSound").click(); drawSn() };
+  document.getElementById("mEnd").onclick=()=>E.kill();
+  try{ await playMatch(E,r,ui) }catch(x){ if(x!==SKIP) console.error(x) } // any fault in the show still ends in the right result
+  E.kill(); if(!box.isConnected) return; ui.capOff(); ui.clock(L("ft")); ui.score([r.gh,r.ga]);
+  for(const s of [0,1]) document.getElementById(s?"mFR":"mFL").innerHTML=r.ev.filter(e=>e.side===s).map(row).join("");
+  if(r.so) ui.pens(r.so.seq);
+  const w=T[r.win]; document.querySelector("#simBox .mPitch").insertAdjacentHTML("beforeend",`<div class="fin">${crestSVG(w)}<b>${L("won").replace("{t}",tn(w))}</b><span>${r.gh} – ${r.ga}</span>${r.so?`<small>${penLine(r)}</small>`:""}</div>`);
+  finishSim(r);
 }
 function stealPick(win){ // the winner may take one player from the loser's squad, previewing him in their best XI
   const lose=win===S.att?S.def:S.att, sq=squad(lose);
@@ -1353,6 +1677,17 @@ function kick(){ // a boot striking the ball: low leather thump plus a short sla
   ag.gain.setValueAtTime(.0001,now+.03); ag.gain.exponentialRampToValueAtTime(.09,now+.1); ag.gain.exponentialRampToValueAtTime(.0001,now+.34);
   air.connect(af).connect(ag).connect(out); air.start(now+.03);
 }
+function noiseBuf(a,dur){ const b=a.createBuffer(1,Math.ceil(a.sampleRate*dur),a.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; const n=a.createBufferSource(); n.buffer=b; return n }
+function blip(type,f0,f1,dur,vol,at=0){ const a=audio(); if(!a) return; const t=a.currentTime+at, o=a.createOscillator(), g=a.createGain(); o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+.02) }
+const tap=v=>blip("sine",170,70,.1,.4*v), thud=()=>blip("sine",130,48,.2,.5); // a pass; a tackle or the keeper's gloves
+const ping=()=>{ blip("triangle",1250,1180,.5,.3); blip("sine",2480,2400,.35,.12) }; // the post
+function whistle(n=1){ const a=audio(); if(!a) return; // referee's whistle: n blasts, the last one longer
+  for(let i=0;i<n;i++){ const t=a.currentTime+i*.3, d=i===n-1?.42:.17, o=a.createOscillator(), l=a.createOscillator(), lg=a.createGain(), g=a.createGain(); o.type="triangle"; o.frequency.value=2750; l.frequency.value=32; lg.gain.value=170; l.connect(lg).connect(o.frequency);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.1,t+.02); g.gain.setValueAtTime(.1,t+d-.05); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g).connect(a.destination); o.start(t); l.start(t); o.stop(t+d+.02); l.stop(t+d+.02) } }
+function cheer(v){ const a=audio(); if(!a) return; const t=a.currentTime, d=.8+1.7*v, n=noiseBuf(a,d), f=a.createBiquadFilter(), g=a.createGain(); // the crowd: a roar for a goal, a sigh for a near miss
+  f.type="bandpass"; f.Q.value=.7; f.frequency.setValueAtTime(v>.9?520:620,t); f.frequency.linearRampToValueAtTime(v>.9?980:380,t+d*.35); f.frequency.linearRampToValueAtTime(450,t+d);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.34*v,t+.14); g.gain.exponentialRampToValueAtTime(.0001,t+d); n.connect(f).connect(g).connect(a.destination); n.start(t) }
 function fanfare(){ // bright rising chord for the reveal
   const a=audio(); if(!a) return; const now=a.currentTime;
   [523.25,659.25,783.99,1046.5].forEach((fr,i)=>{
